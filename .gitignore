@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# testing
+/coverage
+/playwright-report
+/test-results
+
+# environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# logs & incremental build info
+*.log
+npm-debug.log*
+tsconfig.tsbuildinfo
+
+# misc
+.DS_Store
+next-env.d.ts

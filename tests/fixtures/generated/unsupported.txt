@@ -1,0 +1,1 @@
+Plain text file that should never pass PDF validation.

@@ -1,0 +1,66 @@
+import { siteConfig } from "@/config/site";
+import { buildCanonicalUrl } from "@/lib/seo/metadata";
+
+export interface BreadcrumbJsonLdItem {
+  readonly name: string;
+  readonly path: string;
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: `${siteConfig.url}/`,
+    email: siteConfig.contactEmail,
+    description: siteConfig.description,
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: `${siteConfig.url}/`,
+    description: siteConfig.description,
+  };
+}
+
+export function buildBreadcrumbJsonLd(items: readonly BreadcrumbJsonLdItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: buildCanonicalUrl(item.path),
+    })),
+  };
+}
+
+export function buildSoftwareApplicationJsonLd(input: {
+  readonly name: string;
+  readonly description: string;
+  readonly path: string;
+  readonly featureList: readonly string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: `${input.name} — ${siteConfig.name}`,
+    description: input.description,
+    url: buildCanonicalUrl(input.path),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any (Web Browser)",
+    browserRequirements: "Requires JavaScript and an HTML5-compatible browser",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    featureList: [...input.featureList],
+  };
+}
