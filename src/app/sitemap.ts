@@ -7,6 +7,7 @@ export const dynamic = "force-static";
 const STATIC_ROUTES = [
   "/",
   "/pdf-tools/",
+  "/image-tools/",
   "/about/",
   "/privacy-policy/",
   "/terms-of-service/",
@@ -25,6 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${siteConfig.url}${route}`,
     lastModified,
     changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1.0 : route === "/pdf-tools/" ? 0.9 : 0.8,
+    priority: route === "/" ? 1.0 : route === "/pdf-tools/" || route === "/image-tools/" ? 0.9 : 0.8,
   }));
 }

@@ -188,40 +188,52 @@ export function CompressPdfClient() {
       renderSettings={({ disabled }) => (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-slate-200 bg-white p-3.5 text-sm">
+            <label
+              className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                mode === "structural"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+              }`}
+            >
               <input
                 type="radio"
                 name="compress-mode"
                 checked={mode === "structural"}
                 disabled={disabled}
                 onChange={() => handleModeSwitch("structural")}
-                className="mt-1"
+                className="mt-1 accent-[var(--accent)]"
               />
               <span>
-                <span className="flex flex-wrap items-center gap-1.5 font-semibold text-slate-900">
+                <span className="flex flex-wrap items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
                   Mode A: Structural (Experimental)
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
+                <span className="mt-0.5 block text-xs leading-relaxed text-[var(--ink-muted)]">
                   Preserves selectable text and structure. Safely optimizes PDF object streams and
                   standard RGB/Grayscale JPEG images only.
                 </span>
               </span>
             </label>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-slate-200 bg-white p-3.5 text-sm">
+            <label
+              className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                mode === "raster"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+              }`}
+            >
               <input
                 type="radio"
                 name="compress-mode"
                 checked={mode === "raster"}
                 disabled={disabled}
                 onChange={() => handleModeSwitch("raster")}
-                className="mt-1"
+                className="mt-1 accent-[var(--accent)]"
               />
               <span>
-                <span className="block font-semibold text-slate-900">
+                <span className="block font-semibold text-[var(--ink-primary)]">
                   Mode B: Rasterize Pages (Lossy)
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-slate-600">
+                <span className="mt-0.5 block text-xs leading-relaxed text-[var(--ink-muted)]">
                   Rebuilds pages as compressed JPEG images. Strong reduction for scans, but removes
                   selectable text and vector crispness.
                 </span>
@@ -231,8 +243,8 @@ export function CompressPdfClient() {
 
           {mode === "structural" ? (
             <div className="space-y-3">
-              <div className="flex items-start gap-2 rounded-md border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs text-blue-900">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+              <div className="flex items-start gap-2 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-2 text-xs text-[var(--ink-primary)]">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <span>
                   Experimental browser optimization: text-only PDFs or documents with CMYK,
                   transparency masks, or Flate/CCITT/JBIG2 images may show little or no reduction.
@@ -243,7 +255,7 @@ export function CompressPdfClient() {
                 <div>
                   <label
                     htmlFor="mode-a-edge"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[var(--ink-secondary)]"
                   >
                     Max embedded JPEG dimension
                   </label>
@@ -252,7 +264,7 @@ export function CompressPdfClient() {
                     disabled={disabled}
                     value={modeAConservativeEdge}
                     onChange={(e) => setModeAConservativeEdge(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                   >
                     <option value={2400}>Keep up to 2400 px</option>
                     <option value={1600}>Downsample above 1600 px</option>
@@ -263,7 +275,7 @@ export function CompressPdfClient() {
                 <div>
                   <label
                     htmlFor="mode-a-quality"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[var(--ink-secondary)]"
                   >
                     Embedded JPEG quality ({Math.round(modeAQuality * 100)}%)
                   </label>
@@ -272,7 +284,7 @@ export function CompressPdfClient() {
                     disabled={disabled}
                     value={modeAQuality}
                     onChange={(e) => setModeAQuality(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                   >
                     <option value={0.82}>High (82%)</option>
                     <option value={0.72}>Balanced (72%)</option>
@@ -285,13 +297,10 @@ export function CompressPdfClient() {
             <div className="space-y-4">
               <div
                 role="note"
-                className="rounded-md border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-950"
+                className="rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] p-3.5 text-xs leading-relaxed text-[var(--status-warning-ink)]"
               >
                 <div className="flex items-start gap-2 font-semibold">
-                  <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
-                    aria-hidden="true"
-                  />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Mandatory Lossy Rasterization Warning</span>
                 </div>
                 <p className="mt-1.5">
@@ -300,13 +309,13 @@ export function CompressPdfClient() {
                   metadata, accessibility tags, and vector sharpness will be lost. Target file size
                   cannot be guaranteed.
                 </p>
-                <label className="mt-3 flex cursor-pointer items-start gap-2 font-medium text-amber-950">
+                <label className="mt-3 flex cursor-pointer items-start gap-2 font-medium text-[var(--status-warning-ink)]">
                   <input
                     type="checkbox"
                     checked={rasterConfirmed}
                     disabled={disabled}
                     onChange={(e) => setRasterConfirmed(e.target.checked)}
-                    className="mt-0.5"
+                    className="mt-0.5 accent-[var(--accent)]"
                   />
                   <span>
                     I understand Mode B converts pages to flat images and removes selectable text.
@@ -318,7 +327,7 @@ export function CompressPdfClient() {
                 <div>
                   <label
                     htmlFor="mode-b-dpi"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[var(--ink-secondary)]"
                   >
                     Raster resolution
                   </label>
@@ -327,7 +336,7 @@ export function CompressPdfClient() {
                     disabled={disabled}
                     value={rasterPresetId}
                     onChange={(e) => setRasterPresetId(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                   >
                     {RASTER_PRESETS.map((preset) => (
                       <option key={preset.id} value={preset.id}>
@@ -340,7 +349,7 @@ export function CompressPdfClient() {
                 <div>
                   <label
                     htmlFor="mode-b-quality"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-semibold text-[var(--ink-secondary)]"
                   >
                     Page JPEG quality ({Math.round(rasterQuality * 100)}%)
                   </label>
@@ -349,7 +358,7 @@ export function CompressPdfClient() {
                     disabled={disabled}
                     value={rasterQuality}
                     onChange={(e) => setRasterQuality(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                   >
                     <option value={0.45}>Strong (45%)</option>
                     <option value={0.65}>Balanced (65%)</option>
@@ -364,24 +373,30 @@ export function CompressPdfClient() {
       renderResultSummary={() => {
         if (!lastSummary) return null;
         return (
-          <div className="space-y-2 rounded border border-emerald-200 bg-white p-3 text-xs text-slate-700">
-            <div className="grid grid-cols-3 gap-2 font-mono">
+          <div className="space-y-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs text-[var(--ink-secondary)]">
+            <div className="grid grid-cols-3 gap-2 font-mono tabular-nums">
               <div>
-                <span className="block font-sans text-[11px] text-slate-500">Original</span>
-                <strong>{formatBytes(lastSummary.originalBytes)}</strong>
+                <span className="block font-sans text-[11px] text-[var(--ink-muted)]">Original</span>
+                <strong className="text-[var(--ink-primary)]">
+                  {formatBytes(lastSummary.originalBytes)}
+                </strong>
               </div>
               <div>
-                <span className="block font-sans text-[11px] text-slate-500">Result</span>
-                <strong>{formatBytes(lastSummary.outputBytes)}</strong>
+                <span className="block font-sans text-[11px] text-[var(--ink-muted)]">Result</span>
+                <strong className="text-[var(--ink-primary)]">
+                  {formatBytes(lastSummary.outputBytes)}
+                </strong>
               </div>
               <div>
-                <span className="block font-sans text-[11px] text-slate-500">Savings</span>
-                <strong>{lastSummary.reductionPercent}%</strong>
+                <span className="block font-sans text-[11px] text-[var(--ink-muted)]">Savings</span>
+                <strong className="text-[var(--ink-primary)]">
+                  {lastSummary.reductionPercent}%
+                </strong>
               </div>
             </div>
 
             {lastSummary.mode === "structural" && (
-              <div className="border-t border-slate-200 pt-2 text-xs text-slate-600">
+              <div className="border-t border-[var(--border-subtle)] pt-2 text-xs text-[var(--ink-muted)]">
                 <p>
                   Images inspected: <span className="font-mono">{lastSummary.scannedImages}</span> ·
                   Recompressed: <span className="font-mono">{lastSummary.recompressedImages}</span>

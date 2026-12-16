@@ -65,6 +65,7 @@ describe("JSON-LD schema builders", () => {
 
     expect(webSite["@type"]).toBe("WebSite");
     expect(org["@type"]).toBe("Organization");
+    expect(org.email).toBe("pawnedlol@proton.me");
     expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
     expect(breadcrumbs.itemListElement).toHaveLength(3);
     expect(app["@type"]).toBe("SoftwareApplication");
@@ -74,23 +75,32 @@ describe("JSON-LD schema builders", () => {
 });
 
 describe("Sitemap and robots output", () => {
-  it("exports exactly the 12 public indexable routes without duplicates", () => {
+  it("exports all 19 public indexable routes (PDF + Image suites) without duplicates", () => {
     expect(siteConfig.name).toBe("FilesDad");
     expect(siteConfig.url).toBe("https://filesdad.com");
     expect(siteConfig.tagline).toBe("Everything you need to work with files.");
+    expect(siteConfig.contactEmail).toBe("pawnedlol@proton.me");
 
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
-    expect(new Set(urls).size).toBe(12);
+    expect(new Set(urls).size).toBe(19);
     expect(urls).toContain(`${siteConfig.url}/`);
     expect(urls).toContain(`${siteConfig.url}/pdf-tools/`);
+    expect(urls).toContain(`${siteConfig.url}/image-tools/`);
     expect(urls).toContain(`${siteConfig.url}/merge-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/split-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/compress-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/jpg-to-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/pdf-to-jpg/`);
     expect(urls).toContain(`${siteConfig.url}/rotate-pdf/`);
+    expect(urls).toContain(`${siteConfig.url}/jpg-to-png/`);
+    expect(urls).toContain(`${siteConfig.url}/compress-image/`);
+    expect(urls).toContain(`${siteConfig.url}/resize-image/`);
+    expect(urls).toContain(`${siteConfig.url}/crop-image/`);
+    expect(urls).toContain(`${siteConfig.url}/png-jpg-to-webp/`);
+    expect(urls).toContain(`${siteConfig.url}/flip-rotate-image/`);
     expect(urls.some((u) => u.includes("pdf-info"))).toBe(false);
+    expect(urls.some((u) => u.includes("video"))).toBe(false);
 
     const robotsConfig = robots();
     expect(robotsConfig.sitemap).toBe(`${siteConfig.url}/sitemap.xml`);

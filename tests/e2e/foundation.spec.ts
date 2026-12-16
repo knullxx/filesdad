@@ -11,7 +11,10 @@ test.describe("Phase 2 Foundation Pages", () => {
     });
 
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Free Online File Tools" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Free Online File Tools" }),
+    ).toBeVisible();
+    await expect(page.locator('input[type="file"]')).toHaveCount(0);
 
     const searchInput = page.getByLabel("Search PDF tools");
     await searchInput.fill("compress");
@@ -39,5 +42,35 @@ test.describe("Phase 2 Foundation Pages", () => {
     await expect(toggle).toBeVisible();
     await toggle.click();
     await expect(page.locator("#mobile-nav-panel")).toBeVisible();
+  });
+
+  test("theme toggle switches between light and dark modes and persists selection", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+    const lightBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(lightBg).toBe("rgb(255, 255, 255)");
+
+    const darkBtn = page.getByRole("button", { name: /switch to dark mode/i });
+    await expect(darkBtn).toBeVisible();
+    await darkBtn.click();
+
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+      .toBe("rgb(25, 25, 25)");
+
+    // Reload and verify persistence across navigation
+    await page.goto("/compress-pdf/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+      .toBe("rgb(25, 25, 25)");
+
+    const lightBtn = page.getByRole("button", { name: /switch to light mode/i });
+    await lightBtn.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 });

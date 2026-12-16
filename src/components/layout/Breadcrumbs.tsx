@@ -32,20 +32,20 @@ export function Breadcrumbs({
       {jsonLdItems && <JsonLd data={buildBreadcrumbJsonLd(jsonLdItems)} />}
       <nav
         aria-label="Breadcrumb"
-        className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-600"
+        className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-[var(--ink-muted)]"
       >
-        <Link href="/" className="hover:text-slate-900">
+        <Link href="/" className="transition-colors hover:text-[var(--ink-primary)]">
           Home
         </Link>
         {items.map((item) => (
           <span key={item.label} className="inline-flex items-center gap-1.5">
-            <ChevronRight className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <ChevronRight className="h-3.5 w-3.5 text-[var(--ink-muted)] opacity-60" aria-hidden="true" />
             {item.href ? (
-              <Link href={item.href} className="hover:text-slate-900">
+              <Link href={item.href} className="transition-colors hover:text-[var(--ink-primary)]">
                 {item.label}
               </Link>
             ) : (
-              <span className="font-medium text-slate-900" aria-current="page">
+              <span className="font-medium text-[var(--ink-primary)]" aria-current="page">
                 {item.label}
               </span>
             )}

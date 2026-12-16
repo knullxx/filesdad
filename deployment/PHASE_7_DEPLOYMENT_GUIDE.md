@@ -52,7 +52,7 @@ Set for **Production** (and optionally Preview):
 | `NODE_VERSION` | `22` (or `24`; `pdfjs-dist@6.5.438` requires Node `>=22.13.0` or `>=24`) |
 | `NEXT_PUBLIC_SITE_NAME` | `FilesDad` |
 | `NEXT_PUBLIC_SITE_URL` | `https://filesdad.com` |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Your real support address (replaces `support@example.com`) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `pawnedlol@proton.me` (optional override; already configured as default in `src/config/site.ts`) |
 
 ### Cloudflare Pages Compatibility Checks
 - **Security Headers & CSP:** Cloudflare Pages automatically reads `out/_headers` (copied from `public/_headers`), applying `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and immutable caching + `application/javascript; charset=utf-8` on `/workers/*.mjs`.
@@ -131,12 +131,12 @@ Run these checks immediately after Cloudflare Pages shows `Deployment complete` 
 ## 7. Known Limitations & Remaining Manual Actions
 
 ### Known Limitations
-- **Support Email:** `NEXT_PUBLIC_CONTACT_EMAIL` defaults to `support@example.com` until a real mailbox (e.g., Cloudflare Email Routing or Hostinger mailbox) is configured.
+- **Support Email:** Configured to `pawnedlol@proton.me` in `src/config/site.ts` and `.env.example` (can be overridden via `NEXT_PUBLIC_CONTACT_EMAIL`).
 - **Cross-Browser Verification:** Automated Playwright QA ran on Chromium desktop and mobile emulation; post-deploy manual smoke checks on Safari (iOS/macOS) and Firefox are recommended.
 - **Mode A PDF Compression Scope:** Preserves selectable text by optimizing object streams and standard `DCTDecode` RGB/Grayscale JPEGs (`>= 8 KB`); skips `FlateDecode` PNGs, `/SMask`, `CMYK`/`ICCBased`, and `CCITT`/`JBIG2` streams.
 
 ### Remaining Manual Actions Before Public Launch
-1. Set up a real support email address and configure `NEXT_PUBLIC_CONTACT_EMAIL` in Cloudflare Pages.
+1. Review optional Cloudflare Pages environment overrides (`NEXT_PUBLIC_CONTACT_EMAIL` already defaults to `pawnedlol@proton.me`).
 2. Initialize Git (`git init`), commit, and push to GitHub.
 3. Create the Cloudflare Pages project (`npm run build` / `out`, `NODE_VERSION=22` or `24`).
 4. Add `filesdad.com` to Cloudflare and update nameservers in Hostinger.

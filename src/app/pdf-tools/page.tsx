@@ -60,11 +60,13 @@ export default function PdfToolsPage() {
   const pdfTools = getPdfLaunchTools();
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div>
         <Breadcrumbs items={[{ label: "PDF Tools" }]} currentPath="/pdf-tools/" />
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">PDF Tools</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        <h1 className="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+          PDF Tools
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
           Essential PDF utilities engineered to run entirely inside your web browser: Merge, Split,
           Compress, JPG to PDF, PDF to JPG, and Rotate PDF.
         </p>
@@ -72,23 +74,25 @@ export default function PdfToolsPage() {
 
       <ToolDirectoryClient tools={pdfTools} />
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900">Quick Tool Comparison</h2>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+          Quick Tool Comparison
+        </h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-xs font-semibold tracking-wider text-slate-600 uppercase">
+              <tr className="border-b border-[var(--border-subtle)] text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
                 <th className="py-2.5 pr-4">Tool</th>
                 <th className="py-2.5 pr-4">Best For</th>
                 <th className="py-2.5 pr-4">Text Preserved?</th>
                 <th className="py-2.5">Output</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-slate-700">
+            <tbody className="divide-y divide-[var(--border-subtle)] text-[var(--ink-secondary)]">
               {TOOL_COMPARISON.map((row) => (
                 <tr key={row.href}>
                   <td className="py-3 pr-4 font-semibold">
-                    <Link href={row.href} className="text-blue-700 hover:underline">
+                    <Link href={row.href} className="text-[var(--accent)] hover:underline">
                       {row.name}
                     </Link>
                   </td>
@@ -102,11 +106,11 @@ export default function PdfToolsPage() {
         </div>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
           Technical Transparency on Browser PDF Processing
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-muted)]">
           <li>
             <strong>Structural operations</strong> (merge, split, rotate, JPG-to-PDF) run cleanly
             in memory without uploading files.
@@ -121,6 +125,11 @@ export default function PdfToolsPage() {
             are clearly rejected rather than silently failing.
           </li>
         </ul>
+        <div className="mt-4 flex flex-wrap gap-4 text-xs font-medium">
+          <Link href="/image-tools/" className="text-[var(--accent-blue)] hover:underline">
+            Explore Image Tools →
+          </Link>
+        </div>
       </section>
     </div>
   );

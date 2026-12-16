@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, ChevronLeft, ChevronRight, Loader2, RotateCw } from "lucide-react";
+import { AlertCircle, Check, ChevronLeft, ChevronRight, Loader2, RotateCw } from "lucide-react";
 import { ObjectUrlRegistry } from "@/lib/files/objectUrlRegistry";
 import { readBlobBytes } from "@/lib/files/readFileBytes";
 import { DESKTOP_LIMITS, detectDeviceProfile, type DeviceProfile } from "@/lib/pdf/limits";
@@ -153,7 +153,6 @@ export function PdfThumbnailGrid({
 
     return () => {
       controller.abort();
-      // Defer revocation by one animation frame so old <img> elements unmount before blob URLs expire
       const urlsToRevoke = [...sliceUrls];
       if (typeof window !== "undefined") {
         window.setTimeout(() => {
@@ -171,8 +170,8 @@ export function PdfThumbnailGrid({
 
   if (loadingDoc) {
     return (
-      <div className="flex items-center gap-2 py-4 text-xs text-slate-600">
-        <Loader2 className="h-4 w-4 animate-spin text-blue-700" aria-hidden="true" />
+      <div className="flex items-center gap-2 py-4 text-xs text-[var(--ink-muted)]">
+        <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" aria-hidden="true" />
         <span>Loading page previews locally...</span>
       </div>
     );
@@ -182,9 +181,9 @@ export function PdfThumbnailGrid({
     return (
       <div
         role="alert"
-        className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900"
+        className="flex items-start gap-2 rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-3 py-2 text-xs text-[var(--status-danger-ink)]"
       >
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <span>{error}</span>
       </div>
     );
@@ -197,13 +196,14 @@ export function PdfThumbnailGrid({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
         <span>
           Showing pages{" "}
-          <strong className="font-mono text-slate-900">
+          <strong className="font-mono text-[var(--ink-primary)] tabular-nums">
             {startPage}–{endPage}
           </strong>{" "}
-          of <strong className="font-mono text-slate-900">{totalPages}</strong>
+          of{" "}
+          <strong className="font-mono text-[var(--ink-primary)] tabular-nums">{totalPages}</strong>
           {loadingSlice ? " (rendering...)" : ""}
         </span>
 
@@ -213,19 +213,19 @@ export function PdfThumbnailGrid({
               type="button"
               disabled={disabled || sliceIndex === 0}
               onClick={() => setSliceIndex((idx) => Math.max(0, idx - 1))}
-              className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Prev
             </button>
-            <span className="font-mono text-xs text-slate-600">
+            <span className="font-mono text-xs text-[var(--ink-secondary)] tabular-nums">
               {sliceIndex + 1} / {totalSlices}
             </span>
             <button
               type="button"
               disabled={disabled || sliceIndex >= totalSlices - 1}
               onClick={() => setSliceIndex((idx) => Math.min(totalSlices - 1, idx + 1))}
-              className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -248,13 +248,13 @@ export function PdfThumbnailGrid({
                 onClick={() => onTogglePage?.(thumb.pageNumber)}
                 aria-pressed={isSelected}
                 aria-label={`Select page ${thumb.pageNumber}`}
-                className={`group flex flex-col items-center rounded-md border p-2 text-left transition-colors ${
+                className={`group flex flex-col items-center rounded-lg border p-2.5 text-left transition-colors ${
                   isSelected
-                    ? "border-blue-600 bg-blue-50 ring-2 ring-blue-100"
-                    : "border-slate-200 bg-white hover:border-slate-300"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
                 }`}
               >
-                <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded bg-slate-100">
+                <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-[var(--border-subtle)] bg-white p-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={thumb.url}
@@ -262,14 +262,25 @@ export function PdfThumbnailGrid({
                     className="max-h-full max-w-full object-contain"
                   />
                 </div>
-                <div className="mt-2 flex w-full items-center justify-between text-xs">
-                  <span className="font-mono font-medium text-slate-800">P.{thumb.pageNumber}</span>
+                <div className="mt-2.5 flex w-full items-center justify-between text-xs">
+                  <span className="font-mono font-medium text-[var(--ink-primary)] tabular-nums">
+                    P.{thumb.pageNumber}
+                  </span>
                   <span
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      isSelected ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-600"
+                    className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                      isSelected
+                        ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]"
+                        : "bg-[var(--bg-subtle)] text-[var(--ink-muted)]"
                     }`}
                   >
-                    {isSelected ? "Selected" : "Tap"}
+                    {isSelected ? (
+                      <>
+                        <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                        Selected
+                      </>
+                    ) : (
+                      "Tap"
+                    )}
                   </span>
                 </div>
               </button>
@@ -279,19 +290,19 @@ export function PdfThumbnailGrid({
           return (
             <div
               key={thumb.pageNumber}
-              className="flex flex-col items-center rounded-md border border-slate-200 bg-white p-2"
+              className="flex flex-col items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"
             >
-              <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded bg-slate-100">
+              <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-md border border-[var(--border-subtle)] bg-white p-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={thumb.url}
                   alt={`Page ${thumb.pageNumber}`}
                   style={{ transform: `rotate(${angle}deg)` }}
-                  className="max-h-full max-w-full object-contain transition-transform duration-150"
+                  className="max-h-full max-w-full object-contain transition-transform duration-150 motion-reduce:transition-none"
                 />
               </div>
-              <div className="mt-2 flex w-full items-center justify-between gap-1 text-xs">
-                <span className="font-mono font-medium text-slate-800">
+              <div className="mt-2.5 flex w-full items-center justify-between gap-1 text-xs">
+                <span className="font-mono font-medium text-[var(--ink-primary)] tabular-nums">
                   P.{thumb.pageNumber}
                   {angle > 0 ? ` (+${angle}°)` : ""}
                 </span>
@@ -300,7 +311,7 @@ export function PdfThumbnailGrid({
                   disabled={disabled}
                   onClick={() => onRotatePage?.(thumb.pageNumber)}
                   aria-label={`Rotate page ${thumb.pageNumber} clockwise`}
-                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-[28px] items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <RotateCw className="h-3 w-3" aria-hidden="true" />
                   90°

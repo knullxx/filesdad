@@ -108,7 +108,7 @@ export function JpgToPdfClient() {
       renderSettings={({ disabled }) => (
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="jpg-pdf-size" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="jpg-pdf-size" className="block text-xs font-semibold text-[var(--ink-secondary)]">
               Page size
             </label>
             <select
@@ -116,7 +116,7 @@ export function JpgToPdfClient() {
               disabled={disabled}
               value={pageSize}
               onChange={(e) => setPageSize(e.target.value as JpgToPdfPageSize)}
-              className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
             >
               <option value="a4">A4 (595 × 842 pt)</option>
               <option value="letter">US Letter (612 × 792 pt)</option>
@@ -127,7 +127,7 @@ export function JpgToPdfClient() {
           <div>
             <label
               htmlFor="jpg-pdf-orientation"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-semibold text-[var(--ink-secondary)]"
             >
               Orientation
             </label>
@@ -136,7 +136,7 @@ export function JpgToPdfClient() {
               disabled={disabled}
               value={orientation}
               onChange={(e) => setOrientation(e.target.value as JpgToPdfOrientation)}
-              className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
             >
               <option value="auto">Auto (match image)</option>
               <option value="portrait">Portrait</option>
@@ -145,7 +145,7 @@ export function JpgToPdfClient() {
           </div>
 
           <div>
-            <label htmlFor="jpg-pdf-margin" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="jpg-pdf-margin" className="block text-xs font-semibold text-[var(--ink-secondary)]">
               Margin
             </label>
             <select
@@ -153,7 +153,7 @@ export function JpgToPdfClient() {
               disabled={disabled}
               value={marginPt}
               onChange={(e) => setMarginPt(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
             >
               <option value={0}>None (0 pt)</option>
               <option value={20}>Small (20 pt)</option>

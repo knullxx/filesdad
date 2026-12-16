@@ -149,48 +149,76 @@ export function SplitPdfClient() {
         return (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
-              <label className="flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm">
+              <label
+                className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                  mode === "extract-single"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                }`}
+              >
                 <input
                   type="radio"
                   name="split-mode"
                   checked={mode === "extract-single"}
                   disabled={disabled}
                   onChange={() => setMode("extract-single")}
-                  className="mt-1"
+                  className="mt-1 accent-[var(--accent)]"
                 />
                 <span>
-                  <span className="block font-medium text-slate-900">Extract to one PDF</span>
-                  <span className="text-xs text-slate-500">Combine chosen pages into 1 file</span>
+                  <span className="block font-medium text-[var(--ink-primary)]">
+                    Extract to one PDF
+                  </span>
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    Combine chosen pages into 1 file
+                  </span>
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm">
+              <label
+                className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                  mode === "split-ranges"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                }`}
+              >
                 <input
                   type="radio"
                   name="split-mode"
                   checked={mode === "split-ranges"}
                   disabled={disabled}
                   onChange={() => setMode("split-ranges")}
-                  className="mt-1"
+                  className="mt-1 accent-[var(--accent)]"
                 />
                 <span>
-                  <span className="block font-medium text-slate-900">Split by ranges</span>
-                  <span className="text-xs text-slate-500">1 PDF per comma-separated range</span>
+                  <span className="block font-medium text-[var(--ink-primary)]">
+                    Split by ranges
+                  </span>
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    1 PDF per comma-separated range
+                  </span>
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm">
+              <label
+                className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                  mode === "split-all"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                }`}
+              >
                 <input
                   type="radio"
                   name="split-mode"
                   checked={mode === "split-all"}
                   disabled={disabled}
                   onChange={() => setMode("split-all")}
-                  className="mt-1"
+                  className="mt-1 accent-[var(--accent)]"
                 />
                 <span>
-                  <span className="block font-medium text-slate-900">Split every page</span>
-                  <span className="text-xs text-slate-500">1 PDF per page + ZIP</span>
+                  <span className="block font-medium text-[var(--ink-primary)]">
+                    Split every page
+                  </span>
+                  <span className="text-xs text-[var(--ink-muted)]">1 PDF per page + ZIP</span>
                 </span>
               </label>
             </div>
@@ -199,7 +227,7 @@ export function SplitPdfClient() {
               <div>
                 <label
                   htmlFor="split-range-input"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[var(--ink-secondary)]"
                 >
                   {mode === "extract-single"
                     ? "Pages to extract (e.g. 1-3, 5)"
@@ -212,7 +240,7 @@ export function SplitPdfClient() {
                   value={rangeInput}
                   onChange={(e) => setRangeInput(e.target.value)}
                   placeholder={mode === "extract-single" ? "1-3, 5" : "1-2, 3-5"}
-                  className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                 />
               </div>
             )}

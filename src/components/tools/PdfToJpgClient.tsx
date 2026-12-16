@@ -164,33 +164,49 @@ export function PdfToJpgClient() {
         return (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm">
+              <label
+                className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                  selectionMode === "all"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                }`}
+              >
                 <input
                   type="radio"
                   name="pdf-jpg-selection"
                   checked={selectionMode === "all"}
                   disabled={disabled}
                   onChange={() => setSelectionMode("all")}
-                  className="mt-1"
+                  className="mt-1 accent-[var(--accent)]"
                 />
                 <span>
-                  <span className="block font-medium text-slate-900">All pages</span>
-                  <span className="text-xs text-slate-500">Export every page as JPG</span>
+                  <span className="block font-medium text-[var(--ink-primary)]">All pages</span>
+                  <span className="text-xs text-[var(--ink-muted)]">Export every page as JPG</span>
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm">
+              <label
+                className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3.5 text-sm transition-colors ${
+                  selectionMode === "selected"
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                }`}
+              >
                 <input
                   type="radio"
                   name="pdf-jpg-selection"
                   checked={selectionMode === "selected"}
                   disabled={disabled}
                   onChange={() => setSelectionMode("selected")}
-                  className="mt-1"
+                  className="mt-1 accent-[var(--accent)]"
                 />
                 <span>
-                  <span className="block font-medium text-slate-900">Selected pages</span>
-                  <span className="text-xs text-slate-500">Click thumbnails or enter ranges</span>
+                  <span className="block font-medium text-[var(--ink-primary)]">
+                    Selected pages
+                  </span>
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    Click thumbnails or enter ranges
+                  </span>
                 </span>
               </label>
             </div>
@@ -199,7 +215,7 @@ export function PdfToJpgClient() {
               <div>
                 <label
                   htmlFor="pdf-jpg-range"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[var(--ink-secondary)]"
                 >
                   Pages to export (e.g. 1-3, 5)
                 </label>
@@ -210,7 +226,7 @@ export function PdfToJpgClient() {
                   value={rangeInput}
                   onChange={(e) => setRangeInput(e.target.value)}
                   placeholder="1-3, 5"
-                  className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                 />
               </div>
             )}
@@ -219,7 +235,7 @@ export function PdfToJpgClient() {
               <div>
                 <label
                   htmlFor="pdf-jpg-resolution"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[var(--ink-secondary)]"
                 >
                   Resolution scale
                 </label>
@@ -228,7 +244,7 @@ export function PdfToJpgClient() {
                   disabled={disabled}
                   value={scale}
                   onChange={(e) => setScale(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                  className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                 >
                   <option value={1}>Standard (1.0x · ~72 DPI)</option>
                   <option value={1.5}>Balanced (1.5x · ~108 DPI)</option>
@@ -239,7 +255,7 @@ export function PdfToJpgClient() {
               <div>
                 <label
                   htmlFor="pdf-jpg-quality"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-semibold text-[var(--ink-secondary)]"
                 >
                   JPG quality ({Math.round(quality * 100)}%)
                 </label>
@@ -248,7 +264,7 @@ export function PdfToJpgClient() {
                   disabled={disabled}
                   value={quality}
                   onChange={(e) => setQuality(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                  className="mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
                 >
                   <option value={0.65}>Compact (65%)</option>
                   <option value={0.75}>Good (75%)</option>

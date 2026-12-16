@@ -61,9 +61,12 @@ async function getUrlTrackerStats(
 
 const VIEWPORTS = [
   { name: "desktop-1920x1080", width: 1920, height: 1080, isMobileUi: false },
+  { name: "desktop-1440x900", width: 1440, height: 900, isMobileUi: false },
   { name: "laptop-1366x768", width: 1366, height: 768, isMobileUi: false },
   { name: "tablet-768x1024", width: 768, height: 1024, isMobileUi: false },
+  { name: "mobile-430x932", width: 430, height: 932, isMobileUi: true },
   { name: "mobile-390x844", width: 390, height: 844, isMobileUi: true },
+  { name: "mobile-360x780", width: 360, height: 780, isMobileUi: true },
   { name: "small-mobile-320x568", width: 320, height: 568, isMobileUi: true },
 ] as const;
 
@@ -76,18 +79,23 @@ const ALL_PUBLIC_ROUTES = [
   "/rotate-pdf/",
   "/pdf-to-jpg/",
   "/compress-pdf/",
+  "/image-tools/",
+  "/compress-image/",
+  "/crop-image/",
   "/about/",
+  "/contact/",
 ] as const;
 
 test.describe("Phase 6 Cross-Viewport & Stress QA", () => {
   test.beforeEach(({}, testInfo) => {
-    // Run viewport/stress suite once on desktop-chromium project to avoid duplicating 5 manual viewports across 2 projects
-    test.skip(testInfo.project.name !== "desktop-chromium", "Matrix runs explicitly across 5 viewports");
+    // Run viewport/stress suite once on desktop-chromium project to avoid duplicating manual viewports across 2 projects
+    test.skip(testInfo.project.name !== "desktop-chromium", "Matrix runs explicitly across 8 viewports");
   });
 
-  test("cross-viewport layout, overflow, clipped controls, and mobile nav across 5 viewports", async ({
+  test("cross-viewport layout, overflow, clipped controls, and mobile nav across 8 viewports", async ({
     browser,
   }) => {
+    test.setTimeout(180_000);
     fs.mkdirSync(screenshotsDir, { recursive: true });
 
     for (const vp of VIEWPORTS) {
@@ -165,6 +173,9 @@ test.describe("Phase 6 Cross-Viewport & Stress QA", () => {
 
       // Verify thumbnail sizing & touch/click friendliness on Split PDF at small mobile & desktop
       await page.goto("/split-pdf/");
+      await expect(
+        page.getByText(/Mobile memory guardrails active|Desktop limits active/i),
+      ).toBeVisible();
       await page.getByLabel("Select files to process").setInputFiles(fixturePath("valid-multipage-5.pdf"));
       await expect(page.getByText(/Showing pages/i)).toBeVisible({ timeout: 15000 });
       await page.waitForFunction(() => document.querySelectorAll("img").length === 5, null, {
@@ -206,6 +217,7 @@ test.describe("Phase 6 Cross-Viewport & Stress QA", () => {
   test("stress & memory: 50-page pagination, 5x merge/reset ObjectURL parity, batch images, tool switching, and mobile limits", async ({
     browser,
   }) => {
+    test.setTimeout(90_000);
     const context = await browser.newContext({ viewport: { width: 1366, height: 768 } });
     const page = await context.newPage();
     await installObjectUrlTracker(page);

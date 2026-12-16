@@ -7,12 +7,19 @@ const outDir = path.resolve(__dirname, "../../out");
 const PUBLIC_ROUTES = [
   "/",
   "/pdf-tools/",
+  "/image-tools/",
   "/merge-pdf/",
   "/split-pdf/",
   "/jpg-to-pdf/",
   "/rotate-pdf/",
   "/pdf-to-jpg/",
   "/compress-pdf/",
+  "/jpg-to-png/",
+  "/compress-image/",
+  "/resize-image/",
+  "/crop-image/",
+  "/png-jpg-to-webp/",
+  "/flip-rotate-image/",
   "/about/",
   "/privacy-policy/",
   "/terms-of-service/",
@@ -26,6 +33,12 @@ const TOOL_ROUTES = [
   "/rotate-pdf/",
   "/pdf-to-jpg/",
   "/compress-pdf/",
+  "/jpg-to-png/",
+  "/compress-image/",
+  "/resize-image/",
+  "/crop-image/",
+  "/png-jpg-to-webp/",
+  "/flip-rotate-image/",
 ] as const;
 
 function readExportedHtml(route: string): string {
@@ -57,9 +70,11 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
       expect(titles.has(titleText), `Duplicate <title> on ${route}: ${titleText}`).toBe(false);
       titles.add(titleText);
 
-      // Ensure FilesDad branding and no legacy FileForge or example.com URLs
+      // Ensure FilesDad branding and no legacy FileForge or placeholder URLs/emails
       expect(html).not.toMatch(/FileForge/i);
       expect(html).not.toMatch(/https?:\/\/example\.com/i);
+      expect(html).not.toMatch(/support@example\.com/i);
+      expect(html).toContain("mailto:pawnedlol@proton.me");
       if (route === "/") {
         expect(titleText.match(/FilesDad/g)?.length).toBe(1);
       }
@@ -134,6 +149,8 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
     expect(homeRes.status()).toBe(200);
     const headers = homeRes.headers();
     expect(headers["content-security-policy"]).toContain("default-src 'self'");
+    expect(headers["content-security-policy"]).not.toContain("wasm-unsafe-eval");
+    expect(headers["content-security-policy"]).not.toContain("media-src");
     expect(headers["content-security-policy"]).toContain("worker-src 'self' blob:");
     expect(headers["content-security-policy"]).toContain("object-src 'none'");
     expect(headers["x-content-type-options"]).toBe("nosniff");

@@ -17,6 +17,12 @@ export interface ToolDefinition {
     | "image-plus"
     | "images"
     | "rotate-cw"
+    | "image-to-png"
+    | "compress-image"
+    | "resize-image"
+    | "crop-image"
+    | "image-to-webp"
+    | "flip-rotate"
     | "info"
     | "sliders"
     | "film"
@@ -45,9 +51,9 @@ export const toolCategories: Record<
   image: {
     id: "image",
     label: "Image Tools",
-    href: "/about/#roadmap",
-    description: "Planned for v1.1: client-side image compression, resizing, cropping, conversion, and EXIF removal.",
-    activeInV1: false,
+    href: "/image-tools/",
+    description: "Convert JPG/PNG/WebP, compress, resize, crop, and flip or rotate images locally in your browser.",
+    activeInV1: true,
   },
   media: {
     id: "media",
@@ -65,12 +71,8 @@ export const toolCategories: Record<
   },
 };
 
-/**
- * Tool registry for the PDF-first v1.0 architecture.
- * During Phase 2 foundation, core PDF tools are explicitly marked "scheduled" (Phases 3–4)
- * so no unfinished tool page is presented as completed.
- */
 export const toolsRegistry: readonly ToolDefinition[] = [
+  // PDF Suite (Phases 3–4)
   {
     id: "merge-pdf",
     slug: "/merge-pdf/",
@@ -144,30 +146,93 @@ export const toolsRegistry: readonly ToolDefinition[] = [
     keywords: ["rotate pdf", "turn pdf pages", "fix pdf orientation"],
     popular: true,
   },
+
+  // Image Suite (Phase 8)
+  {
+    id: "jpg-to-png",
+    slug: "/jpg-to-png/",
+    name: "JPG to PNG",
+    shortDescription: "Convert JPG and JPEG images to lossless PNG files while preserving exact pixel dimensions.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Phase 8",
+    iconName: "image-to-png",
+    keywords: ["jpg to png", "jpeg to png", "convert jpg to png"],
+    popular: true,
+  },
+  {
+    id: "compress-image",
+    slug: "/compress-image/",
+    name: "Compress Image",
+    shortDescription: "Compress JPEG, PNG, and WebP images locally with quality controls and real byte comparisons.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Phase 8",
+    iconName: "compress-image",
+    keywords: ["compress image", "reduce image size", "compress jpg", "compress webp"],
+    popular: true,
+  },
+  {
+    id: "resize-image",
+    slug: "/resize-image/",
+    name: "Resize Image",
+    shortDescription: "Resize images to exact pixel dimensions or presets with aspect ratio lock and format options.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Phase 8",
+    iconName: "resize-image",
+    keywords: ["resize image", "change image dimensions", "scale photo"],
+    popular: true,
+  },
+  {
+    id: "crop-image",
+    slug: "/crop-image/",
+    name: "Crop Image",
+    shortDescription: "Trim photos interactively with Free, 1:1, 4:3, and 16:9 aspect presets right in your browser.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Phase 8",
+    iconName: "crop-image",
+    keywords: ["crop image", "trim photo", "crop png transparency"],
+    popular: true,
+  },
+  {
+    id: "png-jpg-to-webp",
+    slug: "/png-jpg-to-webp/",
+    name: "PNG/JPG to WebP",
+    shortDescription: "Convert PNG and JPG/JPEG images to compact WebP while preserving PNG transparency.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Phase 8",
+    iconName: "image-to-webp",
+    keywords: ["png to webp", "jpg to webp", "convert to webp"],
+    popular: true,
+  },
+  {
+    id: "flip-rotate-image",
+    slug: "/flip-rotate-image/",
+    name: "Flip & Rotate",
+    shortDescription: "Rotate images left or right and flip horizontally or vertically with live preview.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Phase 8",
+    iconName: "flip-rotate",
+    keywords: ["rotate image", "flip image", "mirror photo"],
+    popular: true,
+  },
+
+  // Upcoming Roadmap
   {
     id: "pdf-info",
     slug: "/about/#roadmap",
     name: "PDF Information",
-    shortDescription:
-      "Inspect page count, file size, page dimensions, and document metadata (post-launch addition).",
+    shortDescription: "Inspect page count, file size, page dimensions, and document metadata (upcoming).",
     category: "pdf",
     status: "roadmap",
-    releasePhase: "Post-Launch",
+    releasePhase: "Next",
     iconName: "info",
     keywords: ["pdf info", "pdf metadata", "pdf page count"],
     popular: false,
-  },
-  {
-    id: "image-tools-roadmap",
-    slug: "/about/#roadmap",
-    name: "Image Tools Suite",
-    shortDescription:
-      "Compressor, Resizer, Converter, Cropper, Rotator, Metadata Viewer, and Passport Resizer.",
-    category: "image",
-    status: "roadmap",
-    releasePhase: "v1.1",
-    iconName: "sliders",
-    keywords: ["image compressor", "resize image", "png to jpg"],
   },
   {
     id: "media-tools-roadmap",
@@ -195,6 +260,14 @@ export const toolsRegistry: readonly ToolDefinition[] = [
 
 export function getPdfLaunchTools(): readonly ToolDefinition[] {
   return toolsRegistry.filter((tool) => tool.category === "pdf" && tool.status === "ready");
+}
+
+export function getImageLaunchTools(): readonly ToolDefinition[] {
+  return toolsRegistry.filter((tool) => tool.category === "image" && tool.status === "ready");
+}
+
+export function getAllReadyTools(): readonly ToolDefinition[] {
+  return toolsRegistry.filter((tool) => tool.status === "ready");
 }
 
 export function getRoadmapItems(): readonly ToolDefinition[] {

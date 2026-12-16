@@ -111,7 +111,8 @@ describe("ToolWorkspace foundation", () => {
 
     const input = screen.getByLabelText("Select files to process") as HTMLInputElement;
     await user.upload(input, makeFile("valid-single.pdf"));
-    await user.click(screen.getByRole("button", { name: "Start Process" }));
+    const startButton = await screen.findByRole("button", { name: "Start Process" });
+    await user.click(startButton);
 
     const cancelButton = await screen.findByRole("button", { name: /cancel/i });
     const startedCancel = performance.now();

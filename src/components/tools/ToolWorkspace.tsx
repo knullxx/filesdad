@@ -6,11 +6,13 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowDown,
+  ArrowRight,
   ArrowUp,
   CheckCircle2,
   Download,
   FileText,
   Loader2,
+  Lock,
   RotateCcw,
   ShieldCheck,
   Trash2,
@@ -255,9 +257,7 @@ export function ToolWorkspace({
           for (const created of validatedEntries) {
             if (created.previewUrl) registry.revoke(created.previewUrl);
           }
-          setErrorMessage(
-            err instanceof Error ? err.message : "File validation failed.",
-          );
+          setErrorMessage(err instanceof Error ? err.message : "File validation failed.");
           if (files.length === 0) {
             setStatus("error");
           }
@@ -424,377 +424,452 @@ export function ToolWorkspace({
   }, [files, onProcess, outcome, registry, revokeOutcomeUrls, status]);
 
   const isProcessing = status === "processing";
+  const formatBadges = allowedKinds.map((k) => `.${k.toUpperCase()}`);
 
   return (
     <div className="space-y-8">
-      <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-7">
-        <div className="mb-5">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            {title}
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{description}</p>
-        </div>
-
-        {/* Dropzone */}
-        <div
-          onDragOver={(event) => {
-            event.preventDefault();
-            if (!isProcessing) setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault();
-            setIsDragging(false);
-            if (!isProcessing && event.dataTransfer.files.length > 0) {
-              void ingestFileList(event.dataTransfer.files);
-            }
-          }}
-          className={`rounded-lg border-2 border-dashed p-6 text-center transition-colors sm:p-8 ${
-            isDragging
-              ? "border-blue-600 bg-blue-50/70"
-              : "border-slate-300 bg-slate-50/70 hover:border-slate-400"
-          }`}
-        >
-          <input
-            ref={inputRef}
-            type="file"
-            accept={acceptAttribute}
-            multiple={multiple}
-            disabled={isProcessing}
-            aria-label="Select files to process"
-            className="sr-only"
-            onChange={(event) => {
-              if (event.target.files && event.target.files.length > 0) {
-                void ingestFileList(event.target.files);
-              }
-              event.target.value = "";
-            }}
-          />
-
-          <div className="mx-auto flex max-w-md flex-col items-center">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700">
-              <Upload className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <p className="text-sm font-medium text-slate-900">
-              Drag and drop {multiple ? "files" : "a file"} here, or browse from your device
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              Max {formatBytes(deviceProfile.maxSingleFileBytes, 0)} per file
-              {multiple ? ` · Up to ${effectiveMaxFiles} files` : ""} ·{" "}
-              {deviceProfile.isConstrained ? "Mobile memory guardrails active" : "Desktop limits active"}
-            </p>
-
-            <button
-              type="button"
-              disabled={isProcessing}
-              onClick={() => inputRef.current?.click()}
-              className="mt-4 inline-flex items-center gap-2 rounded-md bg-blue-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Browse files
-            </button>
-          </div>
-        </div>
-
-        {/* Warning / Error / Cancel Banners */}
-        {warningMessage && (
-          <div
-            role="status"
-            className="mt-4 flex items-start gap-2.5 rounded-md border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900"
-          >
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-            <span>{warningMessage}</span>
-          </div>
-        )}
-
-        {errorMessage && (
-          <div
-            role="alert"
-            data-testid="workspace-error"
-            className="mt-4 flex items-start gap-2.5 rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-900"
-          >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
-            <span>{errorMessage}</span>
-          </div>
-        )}
-
-        {status === "cancelled" && !errorMessage && (
-          <div
-            role="status"
-            className="mt-4 flex items-center justify-between rounded-md border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-700"
-          >
-            <span>Processing cancelled. Your files remain loaded if you want to try again.</span>
-          </div>
-        )}
-
-        {/* Selected File List */}
-        {files.length > 0 && (
-          <div className="mt-5 space-y-2">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500 uppercase">
-              <span>
-                Selected ({files.length} {files.length === 1 ? "file" : "files"})
-              </span>
-              <span className="font-mono">
-                {formatBytes(files.reduce((sum, item) => sum + item.file.size, 0))} total
-              </span>
+      {/* Primary Application Workspace Card */}
+      <section className="surface-elevated animate-enter overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        {/* Workspace Header */}
+        <div className="workspace-header-atmosphere border-b border-[var(--border-subtle)] px-5 py-5 sm:px-7 sm:py-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="max-w-2xl">
+              <h1 className="text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[1.75rem]">
+                {title}
+              </h1>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-[15px]">
+                {description}
+              </p>
             </div>
 
-            <ul className="divide-y divide-slate-200 rounded-md border border-slate-200 bg-white">
-              {files.map((item, idx) => (
-                <li
-                  key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-sm"
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {formatBadges.map((ext) => (
+                <span
+                  key={ext}
+                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-muted)]"
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                    {item.previewUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={item.previewUrl}
-                        alt={item.file.name}
-                        className="h-9 w-9 shrink-0 rounded border border-slate-200 object-cover"
-                      />
-                    ) : (
-                      <FileText className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate font-medium text-slate-800">{item.file.name}</span>
-                        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] uppercase text-slate-600">
-                          {item.detectedKind}
-                        </span>
-                      </div>
-                      {renderFileMeta && (
-                        <div className="mt-0.5 text-xs text-slate-500">{renderFileMeta(item)}</div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <span className="mr-1.5 font-mono text-xs text-slate-500">
-                      {formatBytes(item.file.size)}
-                    </span>
-
-                    {enableReorder && files.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          disabled={isProcessing || idx === 0}
-                          onClick={() => handleMoveFile(idx, -1)}
-                          aria-label={`Move ${item.file.name} up`}
-                          className="rounded p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-30"
-                        >
-                          <ArrowUp className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isProcessing || idx === files.length - 1}
-                          onClick={() => handleMoveFile(idx, 1)}
-                          aria-label={`Move ${item.file.name} down`}
-                          className="rounded p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-30"
-                        >
-                          <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      </>
-                    )}
-
-                    <button
-                      type="button"
-                      disabled={isProcessing}
-                      onClick={() => handleRemoveFile(item.id)}
-                      aria-label={`Remove ${item.file.name}`}
-                      className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <Trash2 className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </li>
+                  {ext}
+                </span>
               ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Tool-Specific Settings Slot */}
-        {files.length > 0 && renderSettings && (
-          <div className="mt-5 rounded-md border border-slate-200 bg-slate-50/70 p-4">
-            {renderSettings({ files, disabled: isProcessing })}
-          </div>
-        )}
-
-        {/* Progress Indicator */}
-        {isProcessing && (
-          <div className="mt-5 space-y-2" aria-live="polite">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-700">
-              <span className="flex items-center gap-1.5">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-700" aria-hidden="true" />
-                {progressLabel || "Processing..."}
+              <span className="inline-flex items-center gap-1.5 rounded border border-[var(--status-success-border)] bg-[var(--status-success-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--status-success-ink)]">
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                Local only
               </span>
-              <span className="font-mono">{progressPercent}%</span>
-            </div>
-            <div
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progressPercent}
-              className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
-            >
-              <div
-                className="h-full bg-blue-700 transition-all duration-150"
-                style={{ width: `${progressPercent}%` }}
-              />
             </div>
           </div>
-        )}
+        </div>
 
-        {/* Primary Action Controls */}
-        {files.length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            {!isProcessing ? (
-              <button
-                type="button"
-                disabled={actionDisabled}
-                onClick={() => void handleRun()}
-                className="inline-flex items-center gap-2 rounded-md bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {actionLabel}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleCancel}
-                className="inline-flex items-center gap-2 rounded-md border border-red-300 bg-white px-4 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-                Cancel
-              </button>
-            )}
-
-            <button
-              type="button"
+        <div className="p-5 sm:p-7">
+          {/* Dropzone */}
+          <div
+            onDragOver={(event) => {
+              event.preventDefault();
+              if (!isProcessing) setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setIsDragging(false);
+              if (!isProcessing && event.dataTransfer.files.length > 0) {
+                void ingestFileList(event.dataTransfer.files);
+              }
+            }}
+            className={`rounded-lg border border-dashed p-6 text-center transition-all duration-200 sm:p-9 ${
+              isDragging
+                ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                : "border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-surface)]"
+            }`}
+          >
+            <input
+              ref={inputRef}
+              type="file"
+              accept={acceptAttribute}
+              multiple={multiple}
               disabled={isProcessing}
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Reset
-            </button>
-          </div>
-        )}
+              aria-label="Select files to process"
+              className="sr-only"
+              onChange={(event) => {
+                if (event.target.files && event.target.files.length > 0) {
+                  void ingestFileList(event.target.files);
+                }
+                event.target.value = "";
+              }}
+            />
 
-        {/* Result & Download Area */}
-        {status === "completed" && outcome && (
-          <div className="mt-6 rounded-md border border-emerald-200 bg-emerald-50/70 p-4">
-            <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
-              <div className="min-w-0 flex-1">
-                <h2 className="text-sm font-semibold text-emerald-950">Processing complete</h2>
-                {outcome.notice && (
-                  <p className="mt-1 text-xs text-emerald-900">{outcome.notice}</p>
-                )}
+            <div className="mx-auto flex max-w-md flex-col items-center">
+              <div
+                className={`mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-200 ${
+                  isDragging
+                    ? "scale-105 border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "border-[var(--accent-border)] bg-gradient-to-br from-blue-500/12 via-indigo-500/12 to-violet-500/15 text-[var(--accent)]"
+                }`}
+              >
+                <Upload className="h-5 w-5" aria-hidden="true" />
               </div>
+              <p className="text-sm font-semibold text-[var(--ink-primary)] sm:text-base">
+                {files.length > 0 && multiple
+                  ? "Drop additional files here, or browse to add more"
+                  : `Drag and drop ${multiple ? "files" : "a file"} here, or browse from your device`}
+              </p>
+              <p className="mt-1.5 text-xs text-[var(--ink-muted)] tabular-nums">
+                Max {formatBytes(deviceProfile.maxSingleFileBytes, 0)} per file
+                {multiple ? ` · Up to ${effectiveMaxFiles} files` : ""} ·{" "}
+                {deviceProfile.isConstrained
+                  ? "Mobile memory guardrails active"
+                  : "Desktop limits active"}
+              </p>
+
+              <button
+                type="button"
+                disabled={isProcessing}
+                onClick={() => inputRef.current?.click()}
+                className="btn-brand-gradient mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Browse files
+              </button>
             </div>
+          </div>
 
-            {renderResultSummary && (
-              <div className="mt-3">{renderResultSummary({ files, outcome })}</div>
-            )}
+          {/* Warning / Error / Cancel Banners */}
+          {warningMessage && (
+            <div
+              role="status"
+              className="mt-4 flex items-start gap-2.5 rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] px-4 py-3 text-sm text-[var(--status-warning-ink)]"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{warningMessage}</span>
+            </div>
+          )}
 
-            <ul className="mt-4 space-y-2">
-              {outcome.artifacts.map((artifact) => {
-                const safeDownloadName = sanitizeFilename(artifact.filename);
-                return (
+          {errorMessage && (
+            <div
+              role="alert"
+              data-testid="workspace-error"
+              className="mt-4 flex items-start gap-2.5 rounded-lg border border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] px-4 py-3 text-sm text-[var(--status-danger-ink)]"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
+
+          {status === "cancelled" && !errorMessage && (
+            <div
+              role="status"
+              className="mt-4 flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--ink-secondary)]"
+            >
+              <span>Processing cancelled. Your files remain loaded if you want to try again.</span>
+            </div>
+          )}
+
+          {/* Selected File Queue */}
+          {files.length > 0 && (
+            <div className="mt-6 space-y-2">
+              <div className="flex items-center justify-between text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                <span>
+                  Selected ({files.length} {files.length === 1 ? "file" : "files"})
+                </span>
+                <span className="font-mono tabular-nums">
+                  {formatBytes(files.reduce((sum, item) => sum + item.file.size, 0))} total
+                </span>
+              </div>
+
+              <ul className="divide-y divide-[var(--border-subtle)] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                {files.map((item, idx) => (
                   <li
-                    key={artifact.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-emerald-200 bg-white px-3.5 py-2.5"
+                    key={item.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-[var(--bg-subtle)]"
                   >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900">
-                        {safeDownloadName}
-                      </p>
-                      <p className="font-mono text-xs text-slate-500">
-                        {formatBytes(artifact.blob.size)}
-                        {artifact.summaryLabel ? ` · ${artifact.summaryLabel}` : ""}
-                      </p>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      {item.previewUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={item.previewUrl}
+                          alt={item.file.name}
+                          className="h-10 w-10 shrink-0 rounded-md border border-[var(--border-subtle)] object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--ink-muted)]">
+                          <FileText className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2">
+                          <span className="truncate font-medium text-[var(--ink-primary)]">
+                            {item.file.name}
+                          </span>
+                          <span className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)] uppercase">
+                            {item.detectedKind}
+                          </span>
+                        </div>
+                        {renderFileMeta && (
+                          <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                            {renderFileMeta(item)}
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <a
-                      href={artifact.downloadUrl}
-                      download={safeDownloadName}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      Download
-                    </a>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span className="mr-2 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                        {formatBytes(item.file.size)}
+                      </span>
+
+                      {enableReorder && files.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            disabled={isProcessing || idx === 0}
+                            onClick={() => handleMoveFile(idx, -1)}
+                            aria-label={`Move ${item.file.name} up`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-30"
+                          >
+                            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isProcessing || idx === files.length - 1}
+                            onClick={() => handleMoveFile(idx, 1)}
+                            aria-label={`Move ${item.file.name} down`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-30"
+                          >
+                            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </>
+                      )}
+
+                      <button
+                        type="button"
+                        disabled={isProcessing}
+                        onClick={() => handleRemoveFile(item.id)}
+                        aria-label={`Remove ${item.file.name}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--ink-muted)] transition-colors hover:bg-[var(--status-danger-bg)] hover:text-[var(--status-danger-ink)] disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-
-        {/* Privacy Notice */}
-        <div className="mt-6 flex items-start gap-2.5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-600">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
-          <p>{privacyNote}</p>
-        </div>
-      </section>
-
-      {/* Instructions */}
-      {instructions.length > 0 && (
-        <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-slate-900">How to use {title}</h2>
-          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
-            {instructions.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {/* Technical Details, Supported Formats & Limitations */}
-      {(overviewParagraph || supportedFormats || limitations.length > 0) && (
-        <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-slate-900">
-            Supported Formats, Privacy &amp; Limitations
-          </h2>
-          {overviewParagraph && (
-            <p className="text-sm leading-relaxed text-slate-700">{overviewParagraph}</p>
-          )}
-          {supportedFormats && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-md border border-slate-200 bg-slate-50/70 p-3.5 text-sm">
-                <h3 className="text-xs font-semibold tracking-wider text-slate-600 uppercase">
-                  Accepted Inputs
-                </h3>
-                <p className="mt-1 text-slate-800">{supportedFormats.inputs}</p>
-              </div>
-              <div className="rounded-md border border-slate-200 bg-slate-50/70 p-3.5 text-sm">
-                <h3 className="text-xs font-semibold tracking-wider text-slate-600 uppercase">
-                  Generated Output
-                </h3>
-                <p className="mt-1 text-slate-800">{supportedFormats.outputs}</p>
-              </div>
-            </div>
-          )}
-          {limitations.length > 0 && (
-            <div>
-              <h3 className="text-sm font-semibold text-slate-900">Known Limitations</h3>
-              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
-                {limitations.map((item) => (
-                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
           )}
-        </section>
+
+          {/* Tool-Specific Settings Tray */}
+          {files.length > 0 && renderSettings && (
+            <div className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 sm:p-5">
+              {renderSettings({ files, disabled: isProcessing })}
+            </div>
+          )}
+
+          {/* Progress Indicator */}
+          {isProcessing && (
+            <div
+              className="mt-5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4"
+              aria-live="polite"
+            >
+              <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-primary)]">
+                <span className="flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" aria-hidden="true" />
+                  {progressLabel || "Processing..."}
+                </span>
+                <span className="font-mono font-semibold tabular-nums">{progressPercent}%</span>
+              </div>
+              <div
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progressPercent}
+                className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-hover)]"
+              >
+                <div
+                  className="animate-progress-bar h-full rounded-full transition-all duration-150"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Primary Action Controls */}
+          {files.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {!isProcessing ? (
+                <button
+                  type="button"
+                  disabled={actionDisabled}
+                  onClick={() => void handleRun()}
+                  className="btn-brand-gradient inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {actionLabel}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-[var(--status-danger-border)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--status-danger-ink)] transition-colors hover:bg-[var(--status-danger-bg)]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  Cancel
+                </button>
+              )}
+
+              <button
+                type="button"
+                disabled={isProcessing}
+                onClick={handleReset}
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Reset
+              </button>
+            </div>
+          )}
+
+          {/* Result & Download Area */}
+          {status === "completed" && outcome && (
+            <div className="mt-6 rounded-lg border border-[var(--status-success-border)] bg-[var(--status-success-bg)] p-4 sm:p-5">
+              <div className="flex items-start gap-3">
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--status-success-ink)]"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-sm font-semibold text-[var(--status-success-ink)]">
+                    Processing complete
+                  </h2>
+                  {outcome.notice && (
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      {outcome.notice}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {renderResultSummary && (
+                <div className="mt-3.5">{renderResultSummary({ files, outcome })}</div>
+              )}
+
+              <ul className="mt-4 space-y-2">
+                {outcome.artifacts.map((artifact) => {
+                  const safeDownloadName = sanitizeFilename(artifact.filename);
+                  return (
+                    <li
+                      key={artifact.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-[var(--ink-primary)]">
+                          {safeDownloadName}
+                        </p>
+                        <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                          {formatBytes(artifact.blob.size)}
+                          {artifact.summaryLabel ? ` · ${artifact.summaryLabel}` : ""}
+                        </p>
+                      </div>
+
+                      <a
+                        href={artifact.downloadUrl}
+                        download={safeDownloadName}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[var(--btn-primary-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
+                      >
+                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                        Download
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {/* Privacy Footer Bar */}
+          <div className="mt-6 flex items-start gap-2.5 border-t border-[var(--border-subtle)] pt-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+            <ShieldCheck
+              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success-ink)]"
+              aria-hidden="true"
+            />
+            <p>{privacyNote}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Instructions + Supported Formats Grid */}
+      {(instructions.length > 0 || overviewParagraph || supportedFormats || limitations.length > 0) && (
+        <div className="grid gap-6 lg:grid-cols-12">
+          {instructions.length > 0 && (
+            <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-5">
+              <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+                How to use {title}
+              </h2>
+              <ol className="mt-4 space-y-3">
+                {instructions.map((step, index) => (
+                  <li key={step} className="flex gap-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] font-mono text-xs font-semibold text-[var(--ink-muted)]">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {(overviewParagraph || supportedFormats || limitations.length > 0) && (
+            <section
+              className={`space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 ${
+                instructions.length > 0 ? "lg:col-span-7" : "lg:col-span-12"
+              }`}
+            >
+              <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+                Supported Formats, Privacy &amp; Limitations
+              </h2>
+              {overviewParagraph && (
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {overviewParagraph}
+                </p>
+              )}
+              {supportedFormats && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 text-sm">
+                    <h3 className="text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                      Accepted Inputs
+                    </h3>
+                    <p className="mt-1 text-[var(--ink-primary)]">{supportedFormats.inputs}</p>
+                  </div>
+                  <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3.5 text-sm">
+                    <h3 className="text-[11px] font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                      Generated Output
+                    </h3>
+                    <p className="mt-1 text-[var(--ink-primary)]">{supportedFormats.outputs}</p>
+                  </div>
+                </div>
+              )}
+              {limitations.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--ink-primary)]">Known Limitations</h3>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {limitations.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
       )}
 
       {/* FAQ */}
       {faqs.length > 0 && (
-        <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-slate-900">Frequently Asked Questions</h2>
-          <dl className="mt-4 divide-y divide-slate-200">
+        <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+            Frequently Asked Questions
+          </h2>
+          <dl className="mt-4 divide-y divide-[var(--border-subtle)]">
             {faqs.map((faq) => (
-              <div key={faq.question} className="py-3.5 first:pt-0 last:pb-0">
-                <dt className="text-sm font-semibold text-slate-900">{faq.question}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-slate-600">{faq.answer}</dd>
+              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+                <dt className="text-sm font-semibold text-[var(--ink-primary)]">{faq.question}</dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  {faq.answer}
+                </dd>
               </div>
             ))}
           </dl>
@@ -803,17 +878,30 @@ export function ToolWorkspace({
 
       {/* Related Tools */}
       {relatedTools.length > 0 && (
-        <section className="rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-slate-900">Related PDF Tools</h2>
+        <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+            Related PDF Tools
+          </h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {relatedTools.map((tool) => (
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="rounded-md border border-slate-200 bg-slate-50/70 p-3.5 transition-colors hover:border-blue-300 hover:bg-blue-50/40"
+                className="group flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]"
               >
-                <p className="text-sm font-semibold text-slate-900">{tool.name}</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{tool.description}</p>
+                <div>
+                  <p className="text-sm font-semibold text-[var(--ink-primary)]">{tool.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                    {tool.description}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]">
+                  Open tool
+                  <ArrowRight
+                    className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
               </Link>
             ))}
           </div>

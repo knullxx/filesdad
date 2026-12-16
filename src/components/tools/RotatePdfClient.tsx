@@ -141,7 +141,7 @@ export function RotatePdfClient() {
                 type="button"
                 disabled={disabled || totalPages === 0}
                 onClick={() => rotateAllBy(90)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Rotate All +90°
@@ -150,7 +150,7 @@ export function RotatePdfClient() {
                 type="button"
                 disabled={disabled || totalPages === 0}
                 onClick={() => rotateAllBy(180)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Rotate All 180°
               </button>
@@ -158,7 +158,7 @@ export function RotatePdfClient() {
                 type="button"
                 disabled={disabled || totalPages === 0}
                 onClick={() => rotateAllBy(270)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Rotate All -90°
@@ -167,7 +167,7 @@ export function RotatePdfClient() {
                 type="button"
                 disabled={disabled || Object.keys(pageDeltas).length === 0}
                 onClick={() => setPageDeltas({})}
-                className="rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-md px-2.5 py-2 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Reset Angles
               </button>
