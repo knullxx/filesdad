@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 const DESCRIPTION = `Reduce PDF file size directly in your browser on ${siteConfig.name}. Choose text-preserving structural optimization (Mode A) or sequential lossy rasterization (Mode B).`;
 
 export const metadata = createPageMetadata({
-  title: "Compress PDF Online — Structural & Raster Modes",
+  title: "Compress PDF Online — Keep Text or Shrink Scans",
   description: DESCRIPTION,
   path: "/compress-pdf/",
 });

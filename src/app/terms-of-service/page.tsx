@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
   title: "Terms of Service",
-  description: `Terms governing the use of ${siteConfig.name} browser-based PDF and Image tools.`,
+  description: `Read the Terms of Service for using free, browser-local PDF and image utilities on ${siteConfig.name}, including user backups and service scope.`,
   path: "/terms-of-service/",
 });
 

@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 const DESCRIPTION = `Convert JPG and PNG images into an ordered PDF with A4, Letter, or Fit page sizing and custom margins on ${siteConfig.name}. Processed 100% locally.`;
 
 export const metadata = createPageMetadata({
-  title: "JPG to PDF Converter — Turn Images into PDF Locally",
+  title: "JPG to PDF Converter — A4 & US Letter Layouts",
   description: DESCRIPTION,
   path: "/jpg-to-pdf/",
 });

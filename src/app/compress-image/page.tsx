@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 const DESCRIPTION = `Compress JPG, PNG, and WebP images directly inside your browser on ${siteConfig.name}. Adjust quality, inspect byte savings, and preserve PNG transparency.`;
 
 export const metadata = createPageMetadata({
-  title: "Compress Image Online — Reduce JPG, PNG & WebP Size Locally",
+  title: "Compress Image Online — JPG, PNG & WebP",
   description: DESCRIPTION,
   path: "/compress-image/",
 });

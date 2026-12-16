@@ -1,29 +1,54 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { MainShell } from "@/components/layout/MainShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  themeColor: "#11121e",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   title: {
-    default: `${siteConfig.name} — Free Online PDF Tools`,
+    default: `${siteConfig.name} — Free Online PDF & Image Tools`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   openGraph: {
-    title: `${siteConfig.name} — Free Online PDF Tools`,
+    title: `${siteConfig.name} — Free Online PDF & Image Tools`,
     description: siteConfig.description,
     url: `${siteConfig.url}/`,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — Free Online PDF & Image Tools`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: `${siteConfig.name} — Free Online PDF Tools`,
+    card: "summary_large_image",
+    title: `${siteConfig.name} — Free Online PDF & Image Tools`,
     description: siteConfig.description,
+    images: ["/og-image.png"],
   },
 };
 

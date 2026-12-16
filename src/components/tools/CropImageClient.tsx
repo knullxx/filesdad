@@ -253,6 +253,11 @@ export function CropImageClient() {
           answer:
             "No—as long as the output format stays on Match original, PNG, or WebP, alpha transparency is preserved.",
         },
+        {
+          question: "When should I pick 1:1, 4:3, 16:9, or Free crop?",
+          answer:
+            "Choose 1:1 for square profile icons and product grids, 4:3 for classic print and tablet screens, 16:9 for YouTube thumbnails and slides, and Free crop when trimming arbitrary document margins.",
+        },
       ]}
       relatedTools={[
         { name: "Resize Image", href: "/resize-image/", description: "Scale your cropped image to target pixels." },

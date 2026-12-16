@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 const DESCRIPTION = `Convert PNG, JPG, and JPEG images to compact WebP files locally on ${siteConfig.name}. Adjust quality, inspect output dimensions, and keep PNG transparency.`;
 
 export const metadata = createPageMetadata({
-  title: "PNG/JPG to WebP Converter — Convert Images to WebP Locally",
+  title: "PNG/JPG to WebP Converter — Smaller Web Images",
   description: DESCRIPTION,
   path: "/png-jpg-to-webp/",
 });

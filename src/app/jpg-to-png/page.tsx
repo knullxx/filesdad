@@ -5,10 +5,10 @@ import { siteConfig } from "@/config/site";
 import { buildSoftwareApplicationJsonLd } from "@/lib/seo/jsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-const DESCRIPTION = `Convert JPG and JPEG images to lossless PNG files locally in your browser on ${siteConfig.name}. Free, fast, batch-ready, and private.`;
+const DESCRIPTION = `Convert JPG and JPEG photos to lossless PNG images locally in your browser on ${siteConfig.name}. Preserve pixel dimensions, batch ZIP export, zero uploads.`;
 
 export const metadata = createPageMetadata({
-  title: "JPG to PNG Converter — Convert JPEG to Lossless PNG Online",
+  title: "JPG to PNG Converter — Lossless Online Tool",
   description: DESCRIPTION,
   path: "/jpg-to-png/",
 });

@@ -331,6 +331,11 @@ export function ResizeImageClient() {
           answer:
             "Yes, as long as Output format stays on Match original, PNG, or WebP.",
         },
+        {
+          question: "Which common pixel sizes work best for web uploads and storefronts?",
+          answer:
+            "Use 1080 × 1080 for square product thumbnails and social feeds, 1920 × 1080 for widescreen presentations, or custom pixel widths with Maintain aspect ratio locked to avoid stretching faces or logos.",
+        },
       ]}
       relatedTools={[
         { name: "Crop Image", href: "/crop-image/", description: "Trim borders or enforce 1:1 / 16:9 ratios." },

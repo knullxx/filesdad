@@ -246,6 +246,11 @@ export function CompressImageClient() {
           answer:
             "Yes. PNG and WebP outputs preserve transparent backgrounds. Transparency is only flattened to white if you explicitly convert to JPG.",
         },
+        {
+          question: "How can I reduce a photo under 100 KB or 200 KB for web forms?",
+          answer:
+            "Lower the Quality slider between 55% and 75% on JPG or WebP files and check the live Result byte total. If a large camera photo is still above your form limit, pair compression with Resize Image to cap width around 1200 px.",
+        },
       ]}
       relatedTools={[
         { name: "Resize Image", href: "/resize-image/", description: "Reduce pixel dimensions as well as bitrate." },

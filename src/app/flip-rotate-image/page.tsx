@@ -5,10 +5,10 @@ import { siteConfig } from "@/config/site";
 import { buildSoftwareApplicationJsonLd } from "@/lib/seo/jsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-const DESCRIPTION = `Rotate images 90° left or right and flip horizontally or vertically in your browser on ${siteConfig.name} with live preview and zero uploads.`;
+const DESCRIPTION = `Rotate JPG, PNG, and WebP images 90° left or right or mirror horizontally and vertically inside your browser on ${siteConfig.name} with zero uploads.`;
 
 export const metadata = createPageMetadata({
-  title: "Flip & Rotate Image Online — Turn or Mirror Images Locally",
+  title: "Flip & Rotate Image Online — Mirror & Turn",
   description: DESCRIPTION,
   path: "/flip-rotate-image/",
 });
@@ -18,7 +18,7 @@ export default function FlipRotateImagePage() {
     <div className="space-y-4">
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
-          name: "Flip & Rotate",
+          name: "Flip & Rotate Image",
           description: DESCRIPTION,
           path: "/flip-rotate-image/",
           featureList: [
@@ -29,7 +29,7 @@ export default function FlipRotateImagePage() {
         })}
       />
       <Breadcrumbs
-        items={[{ label: "Image Tools", href: "/image-tools/" }, { label: "Flip & Rotate" }]}
+        items={[{ label: "Image Tools", href: "/image-tools/" }, { label: "Flip & Rotate Image" }]}
         currentPath="/flip-rotate-image/"
       />
       <FlipRotateImageClient />

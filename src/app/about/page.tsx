@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
   title: "About & Product Roadmap",
-  description: `Learn how ${siteConfig.name} processes PDF files locally in your browser and explore our upcoming v1.1 image and media roadmap.`,
+  description: `Learn how ${siteConfig.name} processes PDF and image files locally in your browser with zero server uploads, and explore our product roadmap.`,
   path: "/about/",
 });
 
@@ -36,7 +36,7 @@ export default function AboutPage() {
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-muted)]">
           <li>
             <strong className="text-[var(--ink-primary)]">No unnecessary server uploads:</strong> All
-            v1.0 PDF operations run locally on your device.
+            PDF and Image operations run locally on your device.
           </li>
           <li>
             <strong className="text-[var(--ink-primary)]">Honest capabilities:</strong> We clearly

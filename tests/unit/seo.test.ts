@@ -4,6 +4,7 @@ import sitemap from "@/app/sitemap";
 import { siteConfig } from "@/config/site";
 import {
   buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
   buildOrganizationJsonLd,
   buildSoftwareApplicationJsonLd,
   buildWebSiteJsonLd,
@@ -63,11 +64,23 @@ describe("JSON-LD schema builders", () => {
       featureList: ["Local processing"],
     });
 
+    const collection = buildCollectionPageJsonLd({
+      name: "PDF Tools",
+      description: "Free browser PDF tools",
+      path: "/pdf-tools/",
+      items: [{ name: "Merge PDF", path: "/merge-pdf/" }],
+    });
+
     expect(webSite["@type"]).toBe("WebSite");
+    expect(webSite.name).toBe("FilesDad");
+    expect(webSite.url).toBe("https://filesdad.com/");
     expect(org["@type"]).toBe("Organization");
+    expect(org.logo).toBe("https://filesdad.com/android-chrome-512x512.png");
     expect(org.email).toBe("pawnedlol@proton.me");
     expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
     expect(breadcrumbs.itemListElement).toHaveLength(3);
+    expect(collection["@type"]).toBe("CollectionPage");
+    expect(collection.mainEntity.itemListElement).toHaveLength(1);
     expect(app["@type"]).toBe("SoftwareApplication");
     expect(app.offers.price).toBe("0");
     expect(JSON.stringify(app)).not.toContain("aggregateRating");

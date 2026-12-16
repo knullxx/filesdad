@@ -879,9 +879,18 @@ export function ToolWorkspace({
       {/* Related Tools */}
       {relatedTools.length > 0 && (
         <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
-            Related PDF Tools
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+              {allowedKinds.includes("pdf") ? "Related PDF Tools" : "Related Image Tools"}
+            </h2>
+            <Link
+              href={allowedKinds.includes("pdf") ? "/pdf-tools/" : "/image-tools/"}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
+            >
+              {allowedKinds.includes("pdf") ? "Browse all PDF tools" : "Browse all Image tools"}
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {relatedTools.map((tool) => (
               <Link

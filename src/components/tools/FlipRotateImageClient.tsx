@@ -113,7 +113,7 @@ export function FlipRotateImageClient() {
 
   return (
     <ToolWorkspace
-      title="Flip & Rotate"
+      title="Flip & Rotate Image"
       description="Rotate JPG, PNG, and WebP images left or right and flip horizontally or vertically with an instant live preview."
       acceptAttribute=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
       allowedKinds={["jpg", "png", "webp"]}
@@ -216,7 +216,7 @@ export function FlipRotateImageClient() {
         </div>
       )}
       onProcess={handleProcess}
-      overviewParagraph="Flip & Rotate applies 90-degree left/right rotation and horizontal/vertical mirroring directly on a high-precision browser canvas with live visual confirmation before exporting."
+      overviewParagraph="Flip & Rotate Image turns sideways smartphone photos 90° or 180° and mirrors selfies or scanned graphics horizontally or vertically on a browser canvas with instant preview before saving."
       supportedFormats={{
         inputs: "One or more JPG, PNG, or WebP images",
         outputs: "Rotated/flipped image(s) preserving PNG and WebP transparency",
@@ -239,6 +239,11 @@ export function FlipRotateImageClient() {
           question: "Will transparent PNGs stay transparent?",
           answer:
             "Yes. PNG and WebP files preserve alpha transparency through rotation and mirroring.",
+        },
+        {
+          question: "Can I fix sideways iPhone photos or reversed webcam selfies?",
+          answer:
+            "Yes. Upload one or several JPG, PNG, or WebP photos, turn them 90° left or right or mirror horizontally, verify alignment in the live preview, and save cleanly.",
         },
       ]}
       relatedTools={[

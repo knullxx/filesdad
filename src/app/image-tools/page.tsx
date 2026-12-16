@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { ToolDirectoryClient } from "@/components/home/ToolDirectoryClient";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { getImageLaunchTools } from "@/config/tools";
+import { buildCollectionPageJsonLd } from "@/lib/seo/jsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+const HUB_DESCRIPTION = `Browse free browser-based image tools on ${siteConfig.name}. Convert JPG to PNG or WebP, compress, resize, crop, and rotate images locally with zero uploads.`;
+
 export const metadata = createPageMetadata({
-  title: "Image Tools — Convert, Compress, Resize, Crop & Rotate",
-  description: `Browse free browser-based image utilities on ${siteConfig.name}. Convert JPG to PNG or WebP, compress, resize, crop, and flip or rotate images locally without uploads.`,
+  title: "Image Tools — Convert, Compress, Resize & Crop",
+  description: HUB_DESCRIPTION,
   path: "/image-tools/",
 });
 
@@ -61,6 +65,14 @@ export default function ImageToolsPage() {
 
   return (
     <div className="space-y-10">
+      <JsonLd
+        data={buildCollectionPageJsonLd({
+          name: `Image Tools — ${siteConfig.name}`,
+          description: HUB_DESCRIPTION,
+          path: "/image-tools/",
+          items: imageTools.map((t) => ({ name: t.name, path: t.slug })),
+        })}
+      />
       <div>
         <Breadcrumbs items={[{ label: "Image Tools" }]} currentPath="/image-tools/" />
         <h1 className="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">

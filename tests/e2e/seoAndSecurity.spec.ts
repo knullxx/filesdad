@@ -91,6 +91,14 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
       expect(html).toContain('property="og:title"');
       expect(html).toContain('property="og:description"');
       expect(html).toContain('property="og:url"');
+      expect(html).toContain('property="og:image"');
+      expect(html).toContain('rel="manifest" href="/site.webmanifest"');
+      expect(html).toContain('href="/favicon.ico"');
+      expect(html).toContain('href="/favicon-48x48.png"');
+      expect(html).toContain('rel="apple-touch-icon" href="/apple-touch-icon.png"');
+      expect(titleText.length).toBeLessThanOrEqual(66);
+      expect(descText.length).toBeGreaterThanOrEqual(95);
+      expect(descText.length).toBeLessThanOrEqual(165);
 
       // Single H1 per exported page
       const h1Matches = html.match(/<h1[\s>]/gi) ?? [];
@@ -109,6 +117,24 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
         expect(schemaTypes).toContain("Organization");
       } else {
         expect(schemaTypes).toContain("BreadcrumbList");
+      }
+
+      if (route === "/pdf-tools/" || route === "/image-tools/") {
+        expect(schemaTypes).toContain("CollectionPage");
+      }
+
+      if (
+        [
+          "/jpg-to-png/",
+          "/compress-image/",
+          "/resize-image/",
+          "/crop-image/",
+          "/png-jpg-to-webp/",
+          "/flip-rotate-image/",
+        ].includes(route)
+      ) {
+        expect(html).toContain("Related Image Tools");
+        expect(html).not.toContain("Related PDF Tools");
       }
 
       if ((TOOL_ROUTES as readonly string[]).includes(route)) {
@@ -138,6 +164,37 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
     const iconRes = await request.get("/icon.svg");
     expect(iconRes.status()).toBe(200);
     expect(iconRes.headers()["content-type"]).toContain("image/svg+xml");
+
+    for (const iconCheck of [
+      { path: "/favicon.ico", mime: "image/x-icon" },
+      { path: "/favicon-16x16.png", mime: "image/png" },
+      { path: "/favicon-32x32.png", mime: "image/png" },
+      { path: "/favicon-48x48.png", mime: "image/png" },
+      { path: "/apple-touch-icon.png", mime: "image/png" },
+      { path: "/android-chrome-192x192.png", mime: "image/png" },
+      { path: "/android-chrome-512x512.png", mime: "image/png" },
+    ]) {
+      const res = await request.get(iconCheck.path);
+      expect(res.status(), `Failed icon URL ${iconCheck.path}`).toBe(200);
+      expect(res.headers()["content-type"]).toContain(iconCheck.mime);
+    }
+
+    const siteManifestRes = await request.get("/site.webmanifest");
+    expect(siteManifestRes.status()).toBe(200);
+    expect(siteManifestRes.headers()["content-type"]).toContain("application/manifest+json");
+    const siteManifestJson = (await siteManifestRes.json()) as {
+      name?: string;
+      short_name?: string;
+      icons?: { src: string }[];
+    };
+    expect(siteManifestJson.name).toBe("FilesDad");
+    expect(siteManifestJson.short_name).toBe("FilesDad");
+    expect(siteManifestJson.icons?.some((i) => i.src === "/android-chrome-192x192.png")).toBe(true);
+    expect(siteManifestJson.icons?.some((i) => i.src === "/android-chrome-512x512.png")).toBe(true);
+
+    const ogImgRes = await request.get("/og-image.png");
+    expect(ogImgRes.status()).toBe(200);
+    expect(ogImgRes.headers()["content-type"]).toContain("image/png");
 
     const manifestRes = await request.get("/manifest.webmanifest");
     expect(manifestRes.status()).toBe(200);

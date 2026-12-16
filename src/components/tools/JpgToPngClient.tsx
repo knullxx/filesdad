@@ -116,6 +116,11 @@ export function JpgToPngClient() {
           answer:
             "Yes. Upload a batch of JPG files and FilesDad converts them sequentially in memory before packaging everything cleanly into one ZIP download.",
         },
+        {
+          question: "When is PNG a better format than JPG?",
+          answer:
+            "Choose lossless PNG when you plan to edit, annotate, or repeatedly re-save an image without accumulating JPEG compression artifacts, or when design tools require a .png upload.",
+        },
       ]}
       relatedTools={[
         { name: "Compress Image", href: "/compress-image/", description: "Shrink JPG, PNG, or WebP file sizes locally." },

@@ -12,6 +12,7 @@ export function buildOrganizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     url: `${siteConfig.url}/`,
+    logo: `${siteConfig.url}/android-chrome-512x512.png`,
     email: siteConfig.contactEmail,
     description: siteConfig.description,
   };
@@ -37,6 +38,30 @@ export function buildBreadcrumbJsonLd(items: readonly BreadcrumbJsonLdItem[]) {
       name: item.name,
       item: buildCanonicalUrl(item.path),
     })),
+  };
+}
+
+export function buildCollectionPageJsonLd(input: {
+  readonly name: string;
+  readonly description: string;
+  readonly path: string;
+  readonly items: ReadonlyArray<{ readonly name: string; readonly path: string }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: input.name,
+    description: input.description,
+    url: buildCanonicalUrl(input.path),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: input.items.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        url: buildCanonicalUrl(item.path),
+      })),
+    },
   };
 }
 

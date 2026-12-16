@@ -5,10 +5,10 @@ import { siteConfig } from "@/config/site";
 import { buildSoftwareApplicationJsonLd } from "@/lib/seo/jsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
-const DESCRIPTION = `Crop JPG, PNG, and WebP images interactively in your browser on ${siteConfig.name} using Free, 1:1, 4:3, and 16:9 aspect presets.`;
+const DESCRIPTION = `Crop JPG, PNG, and WebP photos cleanly inside your browser on ${siteConfig.name}. Use Free, 1:1, 4:3, or 16:9 aspect presets with touch support and zero uploads.`;
 
 export const metadata = createPageMetadata({
-  title: "Crop Image Online — Interactive Image Cropper in Browser",
+  title: "Crop Image Online — Free, 1:1, 4:3 & 16:9",
   description: DESCRIPTION,
   path: "/crop-image/",
 });

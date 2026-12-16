@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 const DESCRIPTION = `Resize JPG, PNG, and WebP images to custom pixel widths and heights or presets like 1080×1080 directly in your browser on ${siteConfig.name}.`;
 
 export const metadata = createPageMetadata({
-  title: "Resize Image Online — Change Pixel Dimensions Locally",
+  title: "Resize Image Online — Custom Pixel Dimensions",
   description: DESCRIPTION,
   path: "/resize-image/",
 });

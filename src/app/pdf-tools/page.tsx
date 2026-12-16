@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ToolDirectoryClient } from "@/components/home/ToolDirectoryClient";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { getPdfLaunchTools } from "@/config/tools";
+import { buildCollectionPageJsonLd } from "@/lib/seo/jsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
+const HUB_DESCRIPTION = `Browse free browser-based PDF tools on ${siteConfig.name}. Merge, split, compress, rotate, and convert PDFs locally with zero server uploads or registration.`;
+
 export const metadata = createPageMetadata({
-  title: "PDF Tools — Merge, Split, Compress, Rotate & Convert",
-  description: `Browse free browser-based PDF tools on ${siteConfig.name}. Merge, split, compress, rotate, and convert PDFs locally with zero server uploads or registration.`,
+  title: "PDF Tools — Merge, Split, Compress & Convert",
+  description: HUB_DESCRIPTION,
   path: "/pdf-tools/",
 });
 
@@ -61,6 +65,14 @@ export default function PdfToolsPage() {
 
   return (
     <div className="space-y-10">
+      <JsonLd
+        data={buildCollectionPageJsonLd({
+          name: `PDF Tools — ${siteConfig.name}`,
+          description: HUB_DESCRIPTION,
+          path: "/pdf-tools/",
+          items: pdfTools.map((t) => ({ name: t.name, path: t.slug })),
+        })}
+      />
       <div>
         <Breadcrumbs items={[{ label: "PDF Tools" }]} currentPath="/pdf-tools/" />
         <h1 className="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">

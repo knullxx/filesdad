@@ -181,6 +181,11 @@ export function PngJpgToWebpClient() {
           answer:
             "Each image converts sequentially in browser memory and all WebP outputs download together inside a single ZIP file.",
         },
+        {
+          question: "Why convert JPG and PNG files to WebP for websites?",
+          answer:
+            "Modern browsers across desktop and mobile load WebP faster with smaller payloads than uncompressed PNGs or comparable JPEGs, helping store owners and bloggers improve page speed and Core Web Vitals.",
+        },
       ]}
       relatedTools={[
         { name: "Compress Image", href: "/compress-image/", description: "Fine-tune JPEG, PNG, or WebP sizes." },

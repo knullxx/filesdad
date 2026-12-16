@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
   title: "Privacy Policy",
-  description: `How ${siteConfig.name} handles files, browser memory, and site telemetry.`,
+  description: `Learn how ${siteConfig.name} keeps PDF and image files private in browser memory with zero server uploads, no file retention, and minimal telemetry.`,
   path: "/privacy-policy/",
 });
 

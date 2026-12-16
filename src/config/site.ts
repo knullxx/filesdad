@@ -25,7 +25,7 @@ export const siteConfig: SiteConfig = {
   shortName: process.env.NEXT_PUBLIC_SITE_NAME?.trim() || "FilesDad",
   tagline: "Everything you need to work with files.",
   description:
-    "Everything you need to work with files. Fast, simple, and private browser-based PDF and Image tools to merge, split, compress, rotate, resize, crop, and convert files directly in your browser without server uploads.",
+    "Free browser-based PDF and Image tools. Merge, split, compress, rotate, resize, crop, and convert files locally with zero uploads or registration.",
   url: normalizedUrl,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "pawnedlol@proton.me",
   locale: "en_US",

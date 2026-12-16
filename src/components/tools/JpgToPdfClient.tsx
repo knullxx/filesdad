@@ -21,9 +21,9 @@ const FAQS = [
       "Yes. Both JPG/JPEG and PNG images are supported and validated by their binary file signature before embedding.",
   },
   {
-    question: "What does 'Fit to image' vs A4 or Letter mean?",
+    question: "What does 'Fit to image' vs A4 or US Letter mean?",
     answer:
-      "'Fit to image' sizes each PDF page to match the original image dimensions plus optional margins. A4 and Letter place each image centered inside standard print paper sizes.",
+      "'Fit to image' sizes each PDF page cleanly around the image dimensions plus margins. International A4 (210 × 297 mm, standard across the UK and Canada) and US Letter (8.5 × 11 in) place each photo neatly inside standard print paper sheets.",
   },
   {
     question: "How do I change image page order?",
@@ -169,7 +169,7 @@ export function JpgToPdfClient() {
         outputs: "Single multi-page .pdf sized to A4, US Letter, or exact Fit-to-Image dimensions",
       }}
       limitations={[
-        "Currently accepts JPG/JPEG and PNG inputs only; WebP, AVIF, and HEIC image inputs are planned for the v1.1 image tools phase.",
+        "Accepts JPG, JPEG, and PNG inputs validated by binary header; convert WebP photos using PNG/JPG tools if needed first.",
         "Because PDF pages store raster image frames, text inside photographed documents is not automatically OCR-searchable.",
         "Total image batch size is bounded by device memory limits (150 MB desktop / 75 MB mobile).",
       ]}
