@@ -93,12 +93,12 @@ export function HomepageDirectoryClient({
                   aria-hidden="true"
                 />
                 <h2 className="text-lg font-bold tracking-tight text-[#121324] dark:text-white sm:text-xl">
-                  v1.0 PDF &amp; Image Tools Suite
+                  PDF &amp; Image Tools Suite
                 </h2>
               </div>
               <p className="mt-1 text-xs text-[#505570] dark:text-slate-300 sm:text-sm">
-                Switch between PDF documents and local image editing suites, or search across all 12
-                live tools.
+                Switch between PDF documents and local image editing suites, or search across all{" "}
+                {pdfTools.length + imageTools.length} live tools.
               </p>
             </div>
 
@@ -110,9 +110,9 @@ export function HomepageDirectoryClient({
             >
               {(
                 [
-                  { id: "all", label: "All Tools (12)" },
-                  { id: "pdf", label: "PDF Tools (6)" },
-                  { id: "image", label: "Image Tools (6)" },
+                  { id: "all", label: `All Tools (${pdfTools.length + imageTools.length})` },
+                  { id: "pdf", label: `PDF Tools (${pdfTools.length})` },
+                  { id: "image", label: `Image Tools (${imageTools.length})` },
                 ] as const
               ).map((tab) => {
                 const selected = activeTab === tab.id;

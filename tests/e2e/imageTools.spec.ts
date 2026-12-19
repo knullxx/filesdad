@@ -81,12 +81,12 @@ test.describe("Phase 8 Image Tools Suite (Desktop & Mobile)", () => {
     await page.goto("/");
     await expect(page.locator('input[type="file"]')).toHaveCount(0);
 
-    const imageTab = page.getByRole("tab", { name: /Image Tools \(6\)/i });
+    const imageTab = page.getByRole("tab", { name: /Image Tools \(9\)/i });
     await imageTab.click();
     await expect(page.getByRole("heading", { name: "Crop Image" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Merge PDF" })).toHaveCount(0);
 
-    const pdfTab = page.getByRole("tab", { name: /PDF Tools \(6\)/i });
+    const pdfTab = page.getByRole("tab", { name: /PDF Tools \(7\)/i });
     await pdfTab.click();
     await expect(page.getByRole("heading", { name: "Merge PDF" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Crop Image" })).toHaveCount(0);

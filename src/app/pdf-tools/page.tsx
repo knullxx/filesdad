@@ -58,6 +58,13 @@ const TOOL_COMPARISON = [
     textPreserved: "Yes (lossless rotation)",
     output: "Single .pdf",
   },
+  {
+    name: "PDF Information",
+    href: "/pdf-info/",
+    bestFor: "Inspecting page count, paper size (Letter/A4), version, encryption, & metadata",
+    textPreserved: "Read-only inspection",
+    output: "On-screen report",
+  },
 ] as const;
 
 export default function PdfToolsPage() {
@@ -80,7 +87,7 @@ export default function PdfToolsPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
           Essential PDF utilities engineered to run entirely inside your web browser: Merge, Split,
-          Compress, JPG to PDF, PDF to JPG, and Rotate PDF.
+          Compress, JPG to PDF, PDF to JPG, Rotate PDF, and PDF Information.
         </p>
       </div>
 
@@ -140,6 +147,9 @@ export default function PdfToolsPage() {
         <div className="mt-4 flex flex-wrap gap-4 text-xs font-medium">
           <Link href="/image-tools/" className="text-[var(--accent-blue)] hover:underline">
             Explore Image Tools →
+          </Link>
+          <Link href="/guides/" className="text-[var(--accent)] hover:underline">
+            Read PDF Optimization Guides →
           </Link>
         </div>
       </section>

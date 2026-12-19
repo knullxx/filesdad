@@ -18,6 +18,7 @@ export function ImageCropperCanvas({
   naturalWidth,
   naturalHeight,
   aspectPreset,
+  customAspectRatio,
   cropRect,
   disabled = false,
   onChangeCrop,
@@ -26,6 +27,7 @@ export function ImageCropperCanvas({
   readonly naturalWidth: number;
   readonly naturalHeight: number;
   readonly aspectPreset: CropAspectPreset;
+  readonly customAspectRatio?: number | null;
   readonly cropRect: CropRect;
   readonly disabled?: boolean;
   readonly onChangeCrop: (next: CropRect) => void;
@@ -63,7 +65,10 @@ export function ImageCropperCanvas({
     function handleMove(event: PointerEvent) {
       const dxPx = ((event.clientX - active.startClientX) / active.stageW) * naturalWidth;
       const dyPx = ((event.clientY - active.startClientY) / active.stageH) * naturalHeight;
-      const ratio = aspectRatioNumber(aspectPreset);
+      const ratio =
+        customAspectRatio && customAspectRatio > 0
+          ? customAspectRatio
+          : aspectRatioNumber(aspectPreset);
 
       if (active.mode === "move") {
         const nextX = Math.max(0, Math.min(naturalWidth - active.startRect.width, active.startRect.x + dxPx));
@@ -121,7 +126,7 @@ export function ImageCropperCanvas({
       window.removeEventListener("pointerup", handleUp);
       window.removeEventListener("pointercancel", handleUp);
     };
-  }, [aspectPreset, dragState, naturalHeight, naturalWidth, onChangeCrop]);
+  }, [aspectPreset, customAspectRatio, dragState, naturalHeight, naturalWidth, onChangeCrop]);
 
   return (
     <div className="space-y-3">
@@ -204,7 +209,10 @@ export function ImageCropperCanvas({
                 const parsed = Number(e.target.value);
                 if (!Number.isFinite(parsed)) return;
                 const nextRect = { ...clamped, [field.key]: parsed };
-                const ratio = aspectRatioNumber(aspectPreset);
+                const ratio =
+                  customAspectRatio && customAspectRatio > 0
+                    ? customAspectRatio
+                    : aspectRatioNumber(aspectPreset);
                 if (ratio && field.key === "width") {
                   nextRect.height = Math.max(1, Math.round(parsed / ratio));
                 } else if (ratio && field.key === "height") {

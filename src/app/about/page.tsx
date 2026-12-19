@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
@@ -60,18 +61,22 @@ export default function AboutPage() {
           Product Roadmap
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
-          Both our PDF suite and Image suite now run locally in the browser, with media and
-          developer utilities planned next.
+          Both our PDF suite and Image suite run locally in the browser alongside practical{" "}
+          <Link href="/guides/" className="font-medium text-[var(--accent)] hover:underline">
+            formatting guides
+          </Link>
+          , with additional media and developer utilities planned next.
         </p>
 
         <div className="mt-4 space-y-3">
           <div className="rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] p-4">
             <p className="text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
-              Live · PDF &amp; Image Suites (12 Tools)
+              Live · PDF &amp; Image Suites (16 Tools)
             </p>
             <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-              Merge, Split, Compress, JPG to PDF, PDF to JPG, Rotate PDF · JPG to PNG, Compress
-              Image, Resize Image, Crop Image, PNG/JPG to WebP, and Flip &amp; Rotate.
+              Merge, Split, Compress, JPG to PDF, PDF to JPG, Rotate PDF, PDF Information · JPG to
+              PNG, Compress Image, Compress Image to KB, Resize Image, Crop Image, PNG/JPG to WebP,
+              Flip &amp; Rotate, Image Metadata &amp; EXIF, and Passport Photo Resizer.
             </p>
           </div>
 

@@ -81,6 +81,8 @@ export interface ToolWorkspaceProps {
   readonly maxFiles?: number;
   readonly actionLabel: string;
   readonly actionDisabled?: boolean;
+  readonly resultHeading?: string;
+  readonly resetLabel?: string;
   readonly privacyNote?: string;
   readonly overviewParagraph?: string;
   readonly supportedFormats?: {
@@ -123,6 +125,8 @@ export function ToolWorkspace({
   maxFiles,
   actionLabel,
   actionDisabled = false,
+  resultHeading = "Processing complete",
+  resetLabel = "Reset",
   privacyNote = "Files are validated and processed locally inside your browser. No files are uploaded to or retained by a server.",
   overviewParagraph,
   supportedFormats,
@@ -718,7 +722,7 @@ export function ToolWorkspace({
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                Reset
+                {resetLabel}
               </button>
             </div>
           )}
@@ -733,7 +737,7 @@ export function ToolWorkspace({
                 />
                 <div className="min-w-0 flex-1">
                   <h2 className="text-sm font-semibold text-[var(--status-success-ink)]">
-                    Processing complete
+                    {resultHeading}
                   </h2>
                   {outcome.notice && (
                     <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
@@ -747,36 +751,38 @@ export function ToolWorkspace({
                 <div className="mt-3.5">{renderResultSummary({ files, outcome })}</div>
               )}
 
-              <ul className="mt-4 space-y-2">
-                {outcome.artifacts.map((artifact) => {
-                  const safeDownloadName = sanitizeFilename(artifact.filename);
-                  return (
-                    <li
-                      key={artifact.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[var(--ink-primary)]">
-                          {safeDownloadName}
-                        </p>
-                        <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
-                          {formatBytes(artifact.blob.size)}
-                          {artifact.summaryLabel ? ` · ${artifact.summaryLabel}` : ""}
-                        </p>
-                      </div>
-
-                      <a
-                        href={artifact.downloadUrl}
-                        download={safeDownloadName}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[var(--btn-primary-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
+              {outcome.artifacts.length > 0 && (
+                <ul className="mt-4 space-y-2">
+                  {outcome.artifacts.map((artifact) => {
+                    const safeDownloadName = sanitizeFilename(artifact.filename);
+                    return (
+                      <li
+                        key={artifact.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3"
                       >
-                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        Download
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[var(--ink-primary)]">
+                            {safeDownloadName}
+                          </p>
+                          <p className="font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+                            {formatBytes(artifact.blob.size)}
+                            {artifact.summaryLabel ? ` · ${artifact.summaryLabel}` : ""}
+                          </p>
+                        </div>
+
+                        <a
+                          href={artifact.downloadUrl}
+                          download={safeDownloadName}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[var(--btn-primary-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
+                        >
+                          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                          Download
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           )}
 

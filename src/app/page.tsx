@@ -160,12 +160,19 @@ export default function HomePage() {
                 Clear answers on browser privacy, memory limits, and file compression behavior.
               </p>
               <p className="mt-4 text-xs text-[var(--ink-muted)]">
-                Have a question?{" "}
+                Browse practical tutorials in{" "}
+                <Link
+                  href="/guides/"
+                  className="font-semibold text-[var(--accent)] hover:underline"
+                >
+                  FilesDad Guides
+                </Link>{" "}
+                or{" "}
                 <Link
                   href="/contact/"
                   className="font-semibold text-[var(--accent)] hover:underline"
                 >
-                  Contact support
+                  contact support
                 </Link>
                 .
               </p>

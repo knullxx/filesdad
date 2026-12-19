@@ -95,6 +95,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/guides/"
+                  className="text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
+                >
+                  Guides
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/about/"
                   className="text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
                 >

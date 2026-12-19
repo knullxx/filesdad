@@ -1,6 +1,7 @@
 export type ImageErrorCode =
   | "EMPTY"
   | "INVALID_FORMAT"
+  | "INVALID_DIMENSIONS"
   | "CORRUPTED"
   | "TOO_LARGE"
   | "UNSUPPORTED_ENCODE"

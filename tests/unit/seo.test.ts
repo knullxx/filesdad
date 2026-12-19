@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { GUIDES } from "@/config/guides";
 import { siteConfig } from "@/config/site";
+import { getAllReadyTools, getImageLaunchTools, getPdfLaunchTools } from "@/config/tools";
 import {
+  buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildCollectionPageJsonLd,
   buildOrganizationJsonLd,
@@ -71,6 +74,14 @@ describe("JSON-LD schema builders", () => {
       items: [{ name: "Merge PDF", path: "/merge-pdf/" }],
     });
 
+    const article = buildArticleJsonLd({
+      headline: "US Letter vs A4",
+      description: "Compare dimensions cleanly.",
+      path: "/guides/us-letter-vs-a4-pdf-page-size/",
+      datePublished: "2026-12-19",
+      dateModified: "2026-12-19",
+    });
+
     expect(webSite["@type"]).toBe("WebSite");
     expect(webSite.name).toBe("FilesDad");
     expect(webSite.url).toBe("https://filesdad.com/");
@@ -81,38 +92,52 @@ describe("JSON-LD schema builders", () => {
     expect(breadcrumbs.itemListElement).toHaveLength(3);
     expect(collection["@type"]).toBe("CollectionPage");
     expect(collection.mainEntity.itemListElement).toHaveLength(1);
+    expect(article["@type"]).toBe("Article");
+    expect(article.headline).toBe("US Letter vs A4");
     expect(app["@type"]).toBe("SoftwareApplication");
     expect(app.offers.price).toBe("0");
     expect(JSON.stringify(app)).not.toContain("aggregateRating");
+    expect(JSON.stringify(article)).not.toContain("aggregateRating");
   });
 });
 
-describe("Sitemap and robots output", () => {
-  it("exports all 19 public indexable routes (PDF + Image suites) without duplicates", () => {
+describe("Sitemap, tool registry, and robots output", () => {
+  it("exports all 29 public indexable routes (PDF + Image + Guides) without duplicates", () => {
     expect(siteConfig.name).toBe("FilesDad");
     expect(siteConfig.url).toBe("https://filesdad.com");
     expect(siteConfig.tagline).toBe("Everything you need to work with files.");
     expect(siteConfig.contactEmail).toBe("pawnedlol@proton.me");
+    expect(getPdfLaunchTools()).toHaveLength(7);
+    expect(getImageLaunchTools()).toHaveLength(9);
+    expect(getAllReadyTools()).toHaveLength(16);
+    expect(GUIDES).toHaveLength(5);
 
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
-    expect(new Set(urls).size).toBe(19);
+    expect(new Set(urls).size).toBe(29);
     expect(urls).toContain(`${siteConfig.url}/`);
     expect(urls).toContain(`${siteConfig.url}/pdf-tools/`);
     expect(urls).toContain(`${siteConfig.url}/image-tools/`);
+    expect(urls).toContain(`${siteConfig.url}/guides/`);
     expect(urls).toContain(`${siteConfig.url}/merge-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/split-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/compress-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/jpg-to-pdf/`);
     expect(urls).toContain(`${siteConfig.url}/pdf-to-jpg/`);
     expect(urls).toContain(`${siteConfig.url}/rotate-pdf/`);
+    expect(urls).toContain(`${siteConfig.url}/pdf-info/`);
     expect(urls).toContain(`${siteConfig.url}/jpg-to-png/`);
     expect(urls).toContain(`${siteConfig.url}/compress-image/`);
     expect(urls).toContain(`${siteConfig.url}/resize-image/`);
     expect(urls).toContain(`${siteConfig.url}/crop-image/`);
     expect(urls).toContain(`${siteConfig.url}/png-jpg-to-webp/`);
     expect(urls).toContain(`${siteConfig.url}/flip-rotate-image/`);
-    expect(urls.some((u) => u.includes("pdf-info"))).toBe(false);
+    expect(urls).toContain(`${siteConfig.url}/image-metadata/`);
+    expect(urls).toContain(`${siteConfig.url}/compress-image-to-kb/`);
+    expect(urls).toContain(`${siteConfig.url}/passport-photo-resizer/`);
+    for (const guide of GUIDES) {
+      expect(urls).toContain(`${siteConfig.url}${guide.path}`);
+    }
     expect(urls.some((u) => u.includes("video"))).toBe(false);
 
     const robotsConfig = robots();

@@ -7,9 +7,11 @@ import {
   Crop,
   FileImage,
   FileOutput,
+  FileSearch,
   FileText,
   FlipHorizontal2,
   Gauge,
+  IdCard,
   Image as ImageIcon,
   Info,
   Link2,
@@ -19,6 +21,7 @@ import {
   Scissors,
   Search,
   Sparkles,
+  Target,
 } from "lucide-react";
 import type { ToolDefinition } from "@/config/tools";
 
@@ -51,6 +54,12 @@ export function renderToolIcon(
       return <Sparkles className={className} aria-hidden="true" />;
     case "flip-rotate":
       return <FlipHorizontal2 className={className} aria-hidden="true" />;
+    case "file-search":
+      return <FileSearch className={className} aria-hidden="true" />;
+    case "target":
+      return <Target className={className} aria-hidden="true" />;
+    case "id-card":
+      return <IdCard className={className} aria-hidden="true" />;
     case "info":
       return <Info className={className} aria-hidden="true" />;
     default:
@@ -65,12 +74,16 @@ const COMPACT_CARD_DESCRIPTIONS: Record<string, string> = {
   "jpg-to-pdf": "Convert JPG images to PDF.",
   "pdf-to-jpg": "Convert PDF pages to images.",
   "rotate-pdf": "Rotate your PDF file.",
+  "pdf-info": "Inspect PDF pages, dimensions, & metadata.",
   "jpg-to-png": "Convert JPG images to lossless PNG.",
   "compress-image": "Reduce JPEG, PNG, or WebP size.",
   "resize-image": "Scale photos to exact dimensions.",
   "crop-image": "Crop images with aspect presets.",
   "png-jpg-to-webp": "Convert PNG or JPG to WebP.",
   "flip-rotate-image": "Flip or rotate images in browser.",
+  "image-metadata": "View EXIF data & export clean images.",
+  "compress-image-to-kb": "Compress photos to exact KB targets.",
+  "passport-photo-resizer": "Crop & size passport/ID photos locally.",
 };
 
 const STAGGER_CLASSES = [
@@ -128,7 +141,7 @@ export function ToolGrid({
 
   const gridClass =
     layout === "six-col" && query.trim().length === 0
-      ? "grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
+      ? "grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
 
   return (

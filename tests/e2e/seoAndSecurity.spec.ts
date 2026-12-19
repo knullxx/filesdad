@@ -4,22 +4,36 @@ import { expect, test } from "@playwright/test";
 
 const outDir = path.resolve(__dirname, "../../out");
 
+const GUIDE_ROUTES = [
+  "/guides/compress-scanned-pdfs-without-losing-quality/",
+  "/guides/pdf-file-size-limits-500kb-2mb/",
+  "/guides/us-letter-vs-a4-pdf-page-size/",
+  "/guides/webp-vs-png-vs-jpg/",
+  "/guides/browser-based-pdf-tools-privacy/",
+] as const;
+
 const PUBLIC_ROUTES = [
   "/",
   "/pdf-tools/",
   "/image-tools/",
+  "/guides/",
   "/merge-pdf/",
   "/split-pdf/",
   "/jpg-to-pdf/",
   "/rotate-pdf/",
   "/pdf-to-jpg/",
   "/compress-pdf/",
+  "/pdf-info/",
   "/jpg-to-png/",
   "/compress-image/",
   "/resize-image/",
   "/crop-image/",
   "/png-jpg-to-webp/",
   "/flip-rotate-image/",
+  "/image-metadata/",
+  "/compress-image-to-kb/",
+  "/passport-photo-resizer/",
+  ...GUIDE_ROUTES,
   "/about/",
   "/privacy-policy/",
   "/terms-of-service/",
@@ -33,12 +47,16 @@ const TOOL_ROUTES = [
   "/rotate-pdf/",
   "/pdf-to-jpg/",
   "/compress-pdf/",
+  "/pdf-info/",
   "/jpg-to-png/",
   "/compress-image/",
   "/resize-image/",
   "/crop-image/",
   "/png-jpg-to-webp/",
   "/flip-rotate-image/",
+  "/image-metadata/",
+  "/compress-image-to-kb/",
+  "/passport-photo-resizer/",
 ] as const;
 
 function readExportedHtml(route: string): string {
@@ -119,8 +137,12 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
         expect(schemaTypes).toContain("BreadcrumbList");
       }
 
-      if (route === "/pdf-tools/" || route === "/image-tools/") {
+      if (route === "/pdf-tools/" || route === "/image-tools/" || route === "/guides/") {
         expect(schemaTypes).toContain("CollectionPage");
+      }
+
+      if ((GUIDE_ROUTES as readonly string[]).includes(route)) {
+        expect(schemaTypes).toContain("Article");
       }
 
       if (
@@ -131,10 +153,17 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
           "/crop-image/",
           "/png-jpg-to-webp/",
           "/flip-rotate-image/",
+          "/image-metadata/",
+          "/compress-image-to-kb/",
+          "/passport-photo-resizer/",
         ].includes(route)
       ) {
         expect(html).toContain("Related Image Tools");
         expect(html).not.toContain("Related PDF Tools");
+      }
+
+      if (route === "/pdf-info/") {
+        expect(html).toContain("Related PDF Tools");
       }
 
       if ((TOOL_ROUTES as readonly string[]).includes(route)) {
@@ -152,7 +181,7 @@ test.describe("Phase 5 Exported HTML, SEO, Structured Data & Security", () => {
     for (const route of PUBLIC_ROUTES) {
       expect(sitemapXml).toContain(`<loc>https://filesdad.com${route}</loc>`);
     }
-    expect(sitemapXml).not.toContain("pdf-info");
+    expect(sitemapXml).not.toContain("video");
     expect(sitemapXml).not.toContain("example.com");
 
     const robotsRes = await request.get("/robots.txt");

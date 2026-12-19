@@ -89,3 +89,41 @@ export function buildSoftwareApplicationJsonLd(input: {
     featureList: [...input.featureList],
   };
 }
+
+export function buildArticleJsonLd(input: {
+  readonly headline: string;
+  readonly description: string;
+  readonly path: string;
+  readonly datePublished: string;
+  readonly dateModified: string;
+}) {
+  const url = buildCanonicalUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    image: `${siteConfig.url}/og-image.png`,
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    author: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: `${siteConfig.url}/`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: `${siteConfig.url}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/android-chrome-512x512.png`,
+      },
+    },
+  };
+}

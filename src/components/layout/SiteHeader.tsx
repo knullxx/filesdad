@@ -11,6 +11,7 @@ import { siteConfig } from "@/config/site";
 import { getImageLaunchTools, getPdfLaunchTools } from "@/config/tools";
 
 const NAV_LINKS = [
+  { href: "/guides/", label: "Guides" },
   { href: "/about/", label: "About" },
   { href: "/privacy-policy/", label: "Privacy" },
   { href: "/contact/", label: "Contact" },

@@ -23,6 +23,9 @@ export interface ToolDefinition {
     | "crop-image"
     | "image-to-webp"
     | "flip-rotate"
+    | "file-search"
+    | "target"
+    | "id-card"
     | "info"
     | "sliders"
     | "film"
@@ -146,8 +149,21 @@ export const toolsRegistry: readonly ToolDefinition[] = [
     keywords: ["rotate pdf", "turn pdf pages", "fix pdf orientation"],
     popular: true,
   },
+  {
+    id: "pdf-info",
+    slug: "/pdf-info/",
+    name: "PDF Information",
+    shortDescription:
+      "Inspect PDF page count, per-page dimensions, PDF version, encryption status, and document metadata.",
+    category: "pdf",
+    status: "ready",
+    releasePhase: "Release 1",
+    iconName: "info",
+    keywords: ["pdf info", "pdf metadata", "pdf page count", "pdf dimensions", "pdf version"],
+    popular: true,
+  },
 
-  // Image Suite (Phase 8)
+  // Image Suite (Phase 8 + Release 3)
   {
     id: "jpg-to-png",
     slug: "/jpg-to-png/",
@@ -220,20 +236,44 @@ export const toolsRegistry: readonly ToolDefinition[] = [
     keywords: ["rotate image", "flip image", "mirror photo"],
     popular: true,
   },
+  {
+    id: "image-metadata",
+    slug: "/image-metadata/",
+    name: "Image Metadata & EXIF",
+    shortDescription: "Inspect image dimensions and EXIF tags locally, then export a stripped copy without metadata.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Release 3",
+    iconName: "file-search",
+    keywords: ["image metadata", "exif viewer", "remove exif", "strip photo metadata"],
+    popular: true,
+  },
+  {
+    id: "compress-image-to-kb",
+    slug: "/compress-image-to-kb/",
+    name: "Compress Image to KB",
+    shortDescription: "Compress JPG or WebP photos toward exact KB targets like 20 KB, 50 KB, 100 KB, or 500 KB.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Release 3",
+    iconName: "target",
+    keywords: ["compress image to kb", "compress to 50kb", "compress to 100kb", "target kb"],
+    popular: true,
+  },
+  {
+    id: "passport-photo-resizer",
+    slug: "/passport-photo-resizer/",
+    name: "Passport Photo Resizer",
+    shortDescription: "Crop and size ID photos using US, UK, Canada, and Schengen print/pixel presets locally.",
+    category: "image",
+    status: "ready",
+    releasePhase: "Release 3",
+    iconName: "id-card",
+    keywords: ["passport photo resizer", "id photo size", "2x2 photo", "visa photo crop"],
+    popular: true,
+  },
 
   // Upcoming Roadmap
-  {
-    id: "pdf-info",
-    slug: "/about/#roadmap",
-    name: "PDF Information",
-    shortDescription: "Inspect page count, file size, page dimensions, and document metadata (upcoming).",
-    category: "pdf",
-    status: "roadmap",
-    releasePhase: "Next",
-    iconName: "info",
-    keywords: ["pdf info", "pdf metadata", "pdf page count"],
-    popular: false,
-  },
   {
     id: "media-tools-roadmap",
     slug: "/about/#roadmap",

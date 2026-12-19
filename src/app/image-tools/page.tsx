@@ -58,6 +58,27 @@ const IMAGE_TOOL_COMPARISON = [
     transparency: "Preserved unless JPG",
     output: "Transformed image(s)",
   },
+  {
+    name: "Image Metadata & EXIF",
+    href: "/image-metadata/",
+    bestFor: "Inspecting EXIF/GPS tags and exporting a metadata-stripped image",
+    transparency: "Preserved unless JPG",
+    output: "Clean .jpg/.png/.webp",
+  },
+  {
+    name: "Compress Image to KB",
+    href: "/compress-image-to-kb/",
+    bestFor: "Hitting 20 KB, 50 KB, 100 KB, 500 KB, or custom portal size limits",
+    transparency: "Preserved on WebP",
+    output: "Target .jpg or .webp",
+  },
+  {
+    name: "Passport Photo Resizer",
+    href: "/passport-photo-resizer/",
+    bestFor: "Cropping ID photos using US, UK, Canada, Schengen, and custom sizes",
+    transparency: "Preserved unless JPG",
+    output: ".jpg / .png / .webp",
+  },
 ] as const;
 
 export default function ImageToolsPage() {
@@ -79,8 +100,8 @@ export default function ImageToolsPage() {
           Image Tools
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-          Client-side image utilities executed inside your browser tab: JPG to PNG, Compress Image,
-          Resize Image, Crop Image, PNG/JPG to WebP, and Flip &amp; Rotate.
+          Client-side image utilities executed inside your browser tab: convert, compress, compress
+          to exact KB, resize, crop, flip &amp; rotate, inspect/strip EXIF, and size passport photos.
         </p>
       </div>
 
@@ -143,6 +164,9 @@ export default function ImageToolsPage() {
         <div className="mt-4 flex flex-wrap gap-4 text-xs font-medium">
           <Link href="/pdf-tools/" className="text-[var(--accent)] hover:underline">
             Explore PDF Tools →
+          </Link>
+          <Link href="/guides/webp-vs-png-vs-jpg/" className="text-[var(--accent-blue)] hover:underline">
+            Read WebP vs PNG vs JPG Guide →
           </Link>
         </div>
       </section>
